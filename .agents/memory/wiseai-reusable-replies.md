@@ -1,10 +1,10 @@
 ---
 name: Respuestas reutilizables de WiseAI
-description: El livechat usa respuestas preescritas y voz en caché, no IA por consulta.
+description: El chat prioriza respuestas de texto guardadas; la voz está desactivada por ahora.
 ---
 
-En el asistente de operaciones WiseAI, las consultas deben resolverse con respuestas guardadas y reutilizables, no con texto nuevo generado por IA en cada mensaje ni con conversaciones de voz fluidas. Deepgram se usa solo cuando la persona reproduce una respuesta; reutiliza el audio generado para evitar síntesis repetida.
+En el asistente de operaciones WiseAI, las consultas se resuelven con respuestas de texto guardadas y reutilizables, sin generar texto con IA por mensaje. La interfaz actual es solo texto: no añadas reproducción de voz ni sintetices audio durante una consulta. Si el usuario pide audio más adelante, usa clips predefinidos asociados únicamente a las respuestas que elija.
 
-**Why:** el usuario quiere evitar llamadas repetidas a la IA y no necesita conversaciones fluidas de voz.
+**Why:** el usuario quiere respuestas automáticas basadas en texto y eligió dejar los audios para más adelante.
 
-**How to apply:** conserva la biblioteca de respuestas y la voz bajo demanda con caché. No añadas generación de texto por consulta salvo que el usuario lo pida explícitamente.
+**How to apply:** conserva la biblioteca y el chat de texto. No añadas controles de “escuchar”, estados de voz ni síntesis por consulta; incorpora clips fijos solo cuando el usuario los solicite.

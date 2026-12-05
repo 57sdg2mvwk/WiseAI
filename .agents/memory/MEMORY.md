@@ -1,1 +1,1 @@
-- [Respuestas reutilizables de WiseAI](wiseai-reusable-replies.md) — usar respuestas guardadas; generar voz solo al reproducir y reutilizar el audio.
+- [Respuestas reutilizables de WiseAI](wiseai-reusable-replies.md) — priorizar texto guardado; añadir solo clips predefinidos si se solicitan.

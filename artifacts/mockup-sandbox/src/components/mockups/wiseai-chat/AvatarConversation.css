@@ -81,8 +81,8 @@
 .wc-avatar__brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; }
 .wc-avatar__mark {
   display: block;
-  width: 30px;
-  height: 22px;
+  width: 27px;
+  height: 27px;
   flex: none;
   object-fit: contain;
 }

@@ -30,8 +30,8 @@
   background: radial-gradient(ellipse at 88% 0%,rgba(79,150,112,.22),transparent 42%),linear-gradient(135deg,#102725,#182e2b 62%,#1b3630);
 }
 
-.wc-current__brand { display:flex; gap:10px; align-items:flex-start; }
-.wc-current__mark { width:30px; height:24px; flex:none; object-fit:contain; }
+.wc-current__brand { display:flex; gap:10px; align-items:center; }
+.wc-current__mark { width:27px; height:27px; flex:none; object-fit:contain; }
 .wc-current__brand span:last-child { display:grid; gap:3px; }
 .wc-current__brand strong { font:800 12px 'Manrope',sans-serif; letter-spacing:.12em; color:#f3f8f4; }
 .wc-current__brand small { color:#a8c2b3; font-size:8px; letter-spacing:.14em; }

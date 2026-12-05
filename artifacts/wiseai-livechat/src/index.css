@@ -64,11 +64,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .avatar { width:36px; height:36px; border-radius:50%; border:2px solid rgba(189,231,199,.85); box-shadow:0 0 0 3px rgba(255,255,255,.08); }
 .widget-close { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.15); border-radius:50%; color:#d1d8d4; background:rgba(255,255,255,.06); }
 .widget-close:hover { color:white; background:rgba(255,255,255,.15); }
-.launcher-wrap { position:fixed; right:28px; bottom:28px; z-index:20; }
-.launcher-button { width:60px; height:60px; display:grid; place-items:center; border:0; border-radius:50%; color:#fff; background:#171b1d; box-shadow:0 8px 26px rgba(21,34,28,.28); transition:transform .18s, background .18s; }
-.launcher-logo { width:27px; height:27px; object-fit:contain; }
+.launcher-wrap { position:fixed; right:22px; bottom:22px; z-index:20; }
+.launcher-button { width:48px; height:48px; display:grid; place-items:center; border:0; border-radius:50%; color:#fff; background:#171b1d; box-shadow:0 7px 20px rgba(21,34,28,.24); transition:transform .18s, background .18s; }
+.launcher-logo { width:22px; height:22px; object-fit:contain; }
 .launcher-button:hover { transform:translateY(-2px); background:#267752; }
-.launcher-status { position:absolute; top:2px; right:2px; width:12px; height:12px; border:2px solid #f3f1eb; border-radius:50%; background:#71c79a; }
+.launcher-status { position:absolute; top:1px; right:1px; width:10px; height:10px; border:2px solid #f3f1eb; border-radius:50%; background:#71c79a; }
 .online-dot { width:8px; height:8px; border-radius:50%; background:#71c79a; box-shadow:0 0 0 3px rgba(113,199,154,.14); }
 .main-area { min-height:0; overflow:auto; padding:15px 14px 20px; scrollbar-width:thin; scrollbar-color:#bdcdc2 transparent; }
 .section-heading { display:flex; justify-content:space-between; align-items:end; margin-bottom:13px; gap:12px; }

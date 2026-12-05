@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: livechat
+    description: WiseAI reusable help responses and speech
 paths:
   /healthz:
     get:
@@ -24,6 +26,50 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /livechat/replies:
+    get:
+      operationId: listLivechatReplies
+      tags: [livechat]
+      summary: List reusable help responses
+      responses:
+        "200":
+          description: Reusable help responses for the chat widget
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LivechatReply"
+  /livechat/speak:
+    post:
+      operationId: synthesizeLivechatSpeech
+      tags: [livechat]
+      summary: Generate Spanish speech with Deepgram
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LivechatSpeechInput"
+      responses:
+        "200":
+          description: Synthesized speech encoded as base64 audio
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivechatSpeechOutput"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivechatError"
+        "502":
+          description: Speech provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivechatError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +79,39 @@ components:
           type: string
       required:
         - status
+    LivechatReply:
+      type: object
+      properties:
+        id:
+          type: string
+        category:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+      required: [id, category, question, answer]
+    LivechatSpeechInput:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required: [text]
+    LivechatSpeechOutput:
+      type: object
+      properties:
+        audioBase64:
+          type: string
+          format: byte
+        contentType:
+          type: string
+      required: [audioBase64, contentType]
+    LivechatError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
 

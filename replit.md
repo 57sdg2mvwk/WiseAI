@@ -1,6 +1,6 @@
-# [Project name]
+# WiseAI LiveChat
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Widget de ayuda logística con respuestas reutilizables y reproducción de voz opcional.
 
 ## Run & Operate
 
@@ -22,15 +22,19 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/wiseai-livechat/` — interfaz web adaptable, biblioteca de respuestas y reproducción de audio.
+- `artifacts/api-server/src/routes/livechat.ts` — respuestas preparadas y síntesis de voz.
+- `lib/api-spec/openapi.yaml` — contrato de la API compartida.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- La asistencia muestra respuestas guardadas; no consulta un modelo de texto por cada mensaje.
+- Deepgram solo sintetiza voz cuando la persona reproduce una respuesta; el audio se reutiliza en el navegador y se mantiene una caché limitada en el servidor.
+- El retrato de Valentina es ilustrativo y no corresponde a un avatar 3D riggeado.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+El widget ofrece Inicio, Mensajes y Ayuda, permite buscar respuestas por categoría y leer o escuchar guías predefinidas de cotizaciones, aduanas, embarques y documentos.
 
 ## User preferences
 

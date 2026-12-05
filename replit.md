@@ -1,4 +1,4 @@
-# WiseAI LiveChat
+# WiseAI Operaciones
 
 Widget de ayuda logística con respuestas reutilizables y reproducción de voz opcional.
 
@@ -34,7 +34,11 @@ Widget de ayuda logística con respuestas reutilizables y reproducción de voz o
 
 ## Product
 
-El widget ofrece Inicio, Mensajes y Ayuda, permite buscar respuestas por categoría y leer o escuchar guías predefinidas de cotizaciones, aduanas, embarques y documentos.
+El widget se presenta como el asistente WiseAI de operaciones logísticas, no como un LiveChat genérico.
+
+El widget ofrece Inicio, Mensajes y Soporte, permite buscar respuestas por categoría y consultar guías predefinidas de cotizaciones, aduanas, embarques y documentos.
+
+La conversación de Mensajes usa respuestas guardadas y coincidencia local; las consultas sin guía reciben un aviso explícito. No se genera una respuesta nueva con IA por cada mensaje.
 
 ## User preferences
 

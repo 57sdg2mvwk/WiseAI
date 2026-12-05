@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Z3LP7Uvq65MlfTWU3LDrP"
+uri = "file://artifacts/wiseai-livechat/src/assets/valentina-avatar-blonde.jpg"
+type = "image"
+title = "Retrato de Valentina"
+description = "Retrato ejecutivo rubio para el asistente logístico WiseAI."
+logical_id = "4974f3b5-d5dd-462e-be4b-c3bf1ee67af2"
+content_hash = "sha256:93f78d1919151c7924cf736e965ecdc7f5cbd4552a21e139cf62e5c61f5879e1"
+size = 103929
+mtime_ms = 1796509185980
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:06aabef4-5259-4d5f-8248-a6c42ed317fb/4974f3b5-d5dd-462e-be4b-c3bf1ee67af2/0d9e9f4c-3266-4ada-8a4d-a32128c78470"
+storage_version_token = "1796509468412698"
+content_type = "image/jpeg"

@@ -31,7 +31,7 @@
 }
 
 .wc-current__brand { display:flex; gap:10px; align-items:flex-start; }
-.wc-current__mark { width:27px; height:27px; display:grid; place-items:center; border:1px solid rgba(163,218,181,.48); border-radius:8px 8px 8px 2px; background:rgba(37,104,79,.45); color:#c6f0d2; font:800 13px 'Manrope',sans-serif; }
+.wc-current__mark { width:30px; height:24px; flex:none; object-fit:contain; }
 .wc-current__brand span:last-child { display:grid; gap:3px; }
 .wc-current__brand strong { font:800 12px 'Manrope',sans-serif; letter-spacing:.12em; color:#f3f8f4; }
 .wc-current__brand small { color:#a8c2b3; font-size:8px; letter-spacing:.14em; }

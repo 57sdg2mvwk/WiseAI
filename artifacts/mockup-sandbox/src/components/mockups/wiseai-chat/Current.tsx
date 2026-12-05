@@ -10,7 +10,7 @@ export function Current() {
       <section className="wc-current__widget" aria-label="Asistente de operaciones WiseAI">
         <header className="wc-current__topbar">
           <div className="wc-current__brand">
-            <span className="wc-current__mark">W</span>
+            <img className="wc-current__mark" src="/__mockup/images/wiseai/wiseai-logo-mark.png" alt="" aria-hidden="true" />
             <span><strong>WISEAI</strong><small>LOGÍSTICA · OPERACIONES</small></span>
           </div>
           <div className="wc-current__actions">

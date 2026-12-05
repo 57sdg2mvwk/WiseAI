@@ -36,7 +36,7 @@ export function AvatarConversation() {
       <section className="wc-avatar" aria-label="Conversación con Valentina de WiseAI">
         <header className="wc-avatar__header">
           <div className="wc-avatar__brand">
-            <span className="wc-avatar__mark">W</span>
+            <img className="wc-avatar__mark" src="/__mockup/images/wiseai/wiseai-logo-mark.png" alt="" aria-hidden="true" />
             <span className="wc-avatar__brand-copy">
               <strong>WISEAI</strong>
               <small>LOGÍSTICA · OPERACIONES</small>

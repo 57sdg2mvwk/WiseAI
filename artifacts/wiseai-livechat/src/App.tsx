@@ -5,9 +5,10 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
-import { ArrowRight, Bot, CircleHelp, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, CircleHelp, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, X } from 'lucide-react';
 import valentinaAvatar from './assets/valentina-avatar-3d.jpg';
 import valentinaAvatarBlink from './assets/valentina-avatar-3d-blink.jpg';
+import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
 import {
   Route,
   Switch,
@@ -194,7 +195,7 @@ function Home() {
         <header className="topbar">
           <div>
             <div className="brand-lockup">
-              <div className="brand-mark" aria-hidden="true">W</div>
+              <img className="brand-mark" src={wiseaiLogoMark} alt="" aria-hidden="true" />
               <div><div className="brand-name">WISEAI</div><span className="brand-context">Logística · Operaciones</span></div>
             </div>
             <div className="assistant-intro">
@@ -310,7 +311,7 @@ function Home() {
       </section> : (
         <div className="launcher-wrap">
           <button type="button" className="launcher-button" aria-label="Abrir asistente WiseAI" onClick={() => setWidgetOpen(true)} data-testid="button-open-widget">
-            <Bot size={23} aria-hidden="true" />
+            <img className="launcher-logo" src={wiseaiLogoMark} alt="" aria-hidden="true" />
           </button>
           <span className="launcher-status" aria-hidden="true" />
         </div>

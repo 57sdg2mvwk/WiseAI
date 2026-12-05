@@ -47,7 +47,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .topbar { min-height: 102px; position: relative; padding: 15px 15px 13px; color: white; background:radial-gradient(ellipse at 88% 0%,rgba(79,150,112,.22),transparent 42%),linear-gradient(135deg,#102725,#182e2b 62%,#1b3630); display: flex; align-items: flex-start; justify-content: space-between; overflow: hidden; }
 .topbar::after { content:""; position:absolute; left:0; right:0; bottom:0; height:26px; background:linear-gradient(0deg, rgba(232,243,236,.11), transparent); pointer-events:none; }
 .brand-lockup { position:relative; z-index:1; display:flex; gap:10px; align-items:flex-start; }
-.brand-mark { width:27px; height:27px; border:1px solid rgba(163,218,181,.48); border-radius:8px 8px 8px 2px; background:rgba(37,104,79,.45); display:grid; place-items:center; color:#c6f0d2; font:800 13px 'Manrope',sans-serif; }
+.brand-mark { width:30px; height:25px; margin-top:1px; object-fit:contain; filter:drop-shadow(0 1px 2px rgba(0,0,0,.15)); }
 .brand-name { font:800 12px 'Manrope',sans-serif; letter-spacing:.12em; color:#f3f8f4; }
 .brand-context { display:block; margin-top:3px; color:#a8c2b3; font-size:8px; letter-spacing:.14em; text-transform:uppercase; }
 .assistant-intro { margin-left:0; margin-top:9px; position:relative; z-index:1; }
@@ -66,6 +66,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .widget-close:hover { color:white; background:rgba(255,255,255,.15); }
 .launcher-wrap { position:fixed; right:28px; bottom:28px; z-index:20; }
 .launcher-button { width:60px; height:60px; display:grid; place-items:center; border:0; border-radius:50%; color:#fff; background:#171b1d; box-shadow:0 8px 26px rgba(21,34,28,.28); transition:transform .18s, background .18s; }
+.launcher-logo { width:30px; height:25px; object-fit:contain; }
 .launcher-button:hover { transform:translateY(-2px); background:#267752; }
 .launcher-status { position:absolute; top:2px; right:2px; width:12px; height:12px; border:2px solid #f3f1eb; border-radius:50%; background:#71c79a; }
 .online-dot { width:8px; height:8px; border-radius:50%; background:#71c79a; box-shadow:0 0 0 3px rgba(113,199,154,.14); }

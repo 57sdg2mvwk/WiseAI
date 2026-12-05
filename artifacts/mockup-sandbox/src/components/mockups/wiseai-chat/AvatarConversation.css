@@ -80,15 +80,11 @@
 
 .wc-avatar__brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; }
 .wc-avatar__mark {
-  display: grid;
-  width: 27px;
-  height: 27px;
-  place-items: center;
-  border: 1px solid rgba(214, 229, 188, .48);
-  border-radius: 8px 8px 8px 2px;
-  color: #dce7be;
-  background: rgba(222, 232, 194, .1);
-  font: 800 12px/1 'Manrope', sans-serif;
+  display: block;
+  width: 30px;
+  height: 22px;
+  flex: none;
+  object-fit: contain;
 }
 .wc-avatar__brand-copy { display: grid; gap: 3px; }
 .wc-avatar__brand-copy strong { font: 800 11px/1 'Manrope', sans-serif; letter-spacing: .14em; }

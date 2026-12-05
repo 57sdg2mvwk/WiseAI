@@ -30,7 +30,7 @@ Widget de ayuda logística con respuestas reutilizables en texto; la interfaz ac
 
 - El chat responde en texto desde las guías guardadas, sin generar una respuesta nueva con IA por mensaje.
 - La interfaz actual es solo texto. Si se añaden audios, serán clips predefinidos asociados a guías específicas; no se sintetizarán durante cada consulta.
-- El retrato de Valentina es ilustrativo y no corresponde a un avatar 3D riggeado.
+- Valentina usa un retrato renderizado con microanimación CSS de parpadeo; no es un modelo 3D riggeado con captura facial.
 
 ## Product
 

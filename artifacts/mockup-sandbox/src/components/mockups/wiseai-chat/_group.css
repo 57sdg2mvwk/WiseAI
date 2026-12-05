@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --wiseai-background: #f3f1eb;
+  --wiseai-foreground: #252b32;
+  --wiseai-card: #ffffff;
+  --wiseai-primary: #216d4e;
+  --wiseai-border: #dce8df;
+  --wiseai-muted: #718078;
+  --wiseai-accent: #e9f3eb;
+}
+
+.wc-current,
+.wc-refined {
+  color: var(--wiseai-foreground);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wc-current *,
+.wc-refined * {
+  box-sizing: border-box;
+}

@@ -56,7 +56,12 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .header-actions { position:relative; z-index:1; display:flex; align-items:center; gap:7px; }
 .assistant-presence { display:flex; align-items:center; gap:9px; color:#d1d8d4; font-size:10px; }
 .assistant-presence span:not(.online-dot) { display:none; }
-.avatar { width:36px; height:36px; object-fit:cover; border-radius:50%; border:2px solid rgba(189,231,199,.85); }
+.valentina-portrait { position:relative; display:block; flex:none; overflow:hidden; isolation:isolate; }
+.valentina-portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.valentina-portrait__open { animation:valentina-breathe 6s ease-in-out infinite; transform-origin:50% 72%; }
+.valentina-portrait__blink { opacity:0; animation:valentina-blink 7.5s linear infinite; }
+.valentina-portrait::after { content:""; position:absolute; inset:0; border:1px solid rgba(255,255,255,.2); border-radius:inherit; background:linear-gradient(145deg,rgba(255,255,255,.15),transparent 44%,rgba(12,37,27,.1)); pointer-events:none; }
+.avatar { width:36px; height:36px; border-radius:50%; border:2px solid rgba(189,231,199,.85); box-shadow:0 0 0 3px rgba(255,255,255,.08); }
 .widget-close { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.15); border-radius:50%; color:#d1d8d4; background:rgba(255,255,255,.06); }
 .widget-close:hover { color:white; background:rgba(255,255,255,.15); }
 .launcher-wrap { position:fixed; right:28px; bottom:28px; z-index:20; }
@@ -76,7 +81,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .welcome-copy .eyebrow { color:#47765e; }
 .welcome-copy h2 { margin:7px 0 6px; color:#173c30; font:800 19px/1.08 'Manrope',sans-serif; letter-spacing:-.045em; }
 .welcome-copy p { margin:0; max-width:190px; color:#61766a; font-size:10px; line-height:1.45; }
-.portrait-large { position:absolute; z-index:1; width:112px; height:147px; right:0; bottom:-8px; object-fit:cover; object-position:center 24%; border-radius:68px 68px 12px 12px; mask-image:linear-gradient(180deg,#000 72%,transparent 100%); transform:rotateY(-7deg); filter:drop-shadow(-8px 4px 10px rgba(37,77,55,.16)); }
+.portrait-large { position:absolute; z-index:1; width:112px; height:147px; right:0; bottom:-8px; border-radius:68px 68px 12px 12px; mask-image:linear-gradient(180deg,#000 72%,transparent 100%); transform:rotateY(-7deg); filter:drop-shadow(-8px 4px 10px rgba(37,77,55,.16)); animation:portrait-drift 6s ease-in-out infinite; }
+.portrait-large img { object-position:center 24%; }
 .quick-card { padding:13px; }
 .quick-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; gap:8px; }
 .quick-title h3,.subhead { margin:0; font:700 12px 'Manrope',sans-serif; }
@@ -104,17 +110,21 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .reply-card svg { position:absolute; right:14px; top:50%; color:#87978d; transform:translateY(-50%); }
 .message-layout { min-height:100%; max-width:100%; margin:0 auto; display:flex; flex-direction:column; }
 .conversation-meta { display:flex; align-items:center; gap:8px; padding:9px 2px; border-bottom:1px solid #e3ebe5; }
-.conversation-meta img { width:30px; height:30px; border:1px solid #c7dfce; border-radius:50%; object-fit:cover; }
+.meta-portrait { width:32px; height:32px; border:1px solid #c7dfce; border-radius:50%; box-shadow:0 0 0 3px #f1f6f2; }
+.meta-portrait .valentina-portrait__blink { animation-delay:1.2s; }
 .conversation-meta div { min-width:0; display:grid; gap:2px; }
 .conversation-meta strong { color:#264337; font:700 9px 'Manrope',sans-serif; }
 .conversation-meta div span { color:#7b8980; font-size:8px; }
 .conversation-status { display:flex; align-items:center; gap:5px; margin-left:auto; color:#668171; font-size:7px; font-weight:700; letter-spacing:.08em; }
 .conversation-status i { width:6px; height:6px; border-radius:50%; background:#52a675; }
-.conversation-history { display:flex; flex:1; flex-direction:column; gap:10px; padding:11px 0; }
+.conversation-history { display:flex; min-height:0; flex:1; flex-direction:column; gap:10px; padding:11px 0; }
 .chat-turn { display:grid; gap:7px; }
+.assistant-response { display:flex; align-items:flex-start; gap:8px; }
+.assistant-response-avatar { width:27px; height:27px; margin-top:2px; border:1px solid #c8ddce; border-radius:50%; box-shadow:0 0 0 2px #f3f8f4; }
+.assistant-response-avatar .valentina-portrait__blink { animation-delay:3.1s; }
 .chat-welcome { display:grid; justify-items:center; gap:8px; padding:8px 0 3px; text-align:center; }
-.chat-welcome-avatar { width:44px; height:44px; overflow:hidden; border:2px solid #d4e8d9; border-radius:50%; box-shadow:0 0 0 5px #f0f6f1; }
-.chat-welcome-avatar img { width:100%; height:100%; object-fit:cover; }
+.chat-welcome-avatar { width:48px; height:48px; overflow:hidden; border:2px solid #d4e8d9; border-radius:50%; box-shadow:0 0 0 5px #f0f6f1,0 5px 16px rgba(33,91,63,.14); }
+.chat-welcome-avatar .valentina-portrait__blink { animation-delay:2.1s; }
 .chat-welcome h3 { margin:2px 0 0; color:#234334; font:800 13px 'Manrope',sans-serif; }
 .chat-welcome p { max-width:250px; margin:0 0 2px; color:#738078; font-size:9px; line-height:1.45; }
 .chat-suggestions { width:100%; display:grid; gap:6px; text-align:left; }
@@ -126,7 +136,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .message-meta { display:flex; justify-content:space-between; padding:12px 3px; color:#718177; font-size:9px; letter-spacing:.04em; border-bottom:1px solid #e3ebe5; }
 .day-divider { display:flex; align-items:center; gap:12px; margin:24px 0; color:#96a09a; font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
 .day-divider::before,.day-divider::after { content:""; height:1px; flex:1; background:#e6e9e4; }
-.message-bubble { max-width:96%; margin:0 auto 0 0; padding:11px 12px; border-radius:12px 12px 12px 3px; background:#e9f3eb; color:#30473a; border:1px solid #dbe9de; }
+.message-bubble { max-width:calc(100% - 35px); margin:0; padding:11px 12px; border-radius:12px 12px 12px 3px; background:#e9f3eb; color:#30473a; border:1px solid #dbe9de; box-shadow:0 2px 8px rgba(30,73,49,.035); }
 .chat-fallback { background:#f6f4ec; border-color:#e8e2d3; }
 .message-bubble .bubble-label { display:block; margin-bottom:7px; color:#62816c; font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
 .message-bubble p { margin:0; white-space:pre-line; font-size:13px; line-height:1.68; }
@@ -155,6 +165,19 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .skeleton-arrow { position:absolute; top:50%; right:13px; width:13px; height:13px; border-radius:50%; background:#edf2ee; transform:translateY(-50%); }
 .skeleton-arrow::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent); animation:shimmer 1.45s ease-in-out infinite; }
 @keyframes shimmer { to { transform:translateX(100%); } }
+@keyframes valentina-breathe {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.012); }
+}
+@keyframes valentina-blink {
+  0%,58%,100% { opacity:0; }
+  59%,59.7% { opacity:1; }
+  60.2% { opacity:0; }
+}
+@keyframes portrait-drift {
+  0%,100% { transform:rotateY(-7deg) translateY(0); }
+  50% { transform:rotateY(-4deg) translateY(-2px); }
+}
 .error-box { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px; border:1px solid #efcfca; border-radius:12px; color:#7a3933; background:#fff8f6; font-size:13px; }
 .retry-button { padding:8px 12px; border:0; border-radius:8px; color:white; background:#8e4b41; font-size:11px; font-weight:700; }
 .bottom-nav { display:grid; grid-template-columns:repeat(3,1fr); padding:6px 12px 8px; border-top:1px solid #e3eae4; background:rgba(255,255,255,.96); }
@@ -190,4 +213,5 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  .valentina-portrait__blink { display:none; }
 }

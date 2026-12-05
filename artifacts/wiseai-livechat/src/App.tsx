@@ -6,7 +6,8 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
 import { ArrowRight, Bot, CircleHelp, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, X } from 'lucide-react';
-import valentinaAvatar from './assets/valentina-avatar-blonde.jpg';
+import valentinaAvatar from './assets/valentina-avatar-3d.jpg';
+import valentinaAvatarBlink from './assets/valentina-avatar-3d-blink.jpg';
 import {
   Route,
   Switch,
@@ -21,6 +22,21 @@ type Tab = 'inicio' | 'mensajes' | 'ayuda';
 type ChatTurn = { id: number; question: string; reply: LivechatReply | null };
 const chatFallback = 'No encuentro una guía guardada para esa consulta. Prueba con otra palabra o elige una guía operativa.';
 const chatStopWords = new Set(['como', 'donde', 'cuando', 'quiero', 'necesito', 'puedes', 'puedo', 'ayuda', 'favor', 'para', 'por', 'con', 'una', 'uno', 'unos', 'unas', 'que', 'del', 'los', 'las', 'el', 'la', 'un', 'mi', 'mis', 'me', 'se', 'es', 'en', 'y', 'o', 'a', 'de']);
+
+function ValentinaPortrait({ className = '', label, testId }: { className?: string; label?: string; testId?: string }) {
+  return (
+    <span
+      className={`valentina-portrait ${className}`}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      data-testid={testId}
+    >
+      <img className="valentina-portrait__open" src={valentinaAvatar} alt="" aria-hidden="true" />
+      <img className="valentina-portrait__blink" src={valentinaAvatarBlink} alt="" aria-hidden="true" />
+    </span>
+  );
+}
 
 function searchTokens(value: string) {
   return value.toLocaleLowerCase('es')
@@ -188,7 +204,7 @@ function Home() {
           </div>
           <div className="header-actions">
             <div className="assistant-presence"><span className="online-dot" aria-hidden="true" /><span>Asistente disponible</span></div>
-            <img className="avatar" src={valentinaAvatar} alt="Valentina, asistente operativa" data-testid="img-assistant-portrait" />
+            <ValentinaPortrait className="avatar" label="Valentina, asistente colombiana de operaciones" testId="img-assistant-portrait" />
             <button type="button" className="widget-close" aria-label="Cerrar asistente" onClick={() => setWidgetOpen(false)} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
           </div>
         </header>
@@ -206,7 +222,7 @@ function Home() {
                     <h2>Valentina te orienta.</h2>
                     <p>Apoyo para cotizaciones, aduanas, embarques y documentos.</p>
                   </div>
-                  <img src={valentinaAvatar} alt="" className="portrait-large" aria-hidden="true" />
+                  <ValentinaPortrait className="portrait-large" />
                 </article>
                 <article className="surface quick-card">
                   <div className="quick-title"><h3>Accesos operativos</h3><span className="quiet-label">Guías destacadas</span></div>
@@ -227,34 +243,37 @@ function Home() {
           {tab === 'mensajes' && (
             <div className="message-layout" data-testid="panel-messages">
               <div className="section-heading">
-                <div><span className="eyebrow">Mensajes con Valentina</span><h2>¿Qué necesitas resolver?</h2><p>Consulta guías guardadas; no se genera una respuesta nueva con IA en cada mensaje.</p></div>
+                <div><span className="eyebrow">Mensajes con Valentina</span><h2>¿Qué necesitas resolver?</h2><p>Respuestas operativas guardadas por tu equipo.</p></div>
               </div>
               <div className="conversation-meta">
-                <img src={valentinaAvatar} alt="" aria-hidden="true" />
-                <div><strong>Valentina · WiseAI</strong><span>Guías operativas · Respuestas guardadas</span></div>
+                <ValentinaPortrait className="meta-portrait" />
+                <div><strong>Valentina · WiseAI</strong><span>Biblioteca operativa · Respuestas en texto</span></div>
                 <span className="conversation-status"><i /> DISPONIBLE</span>
               </div>
               <div className="conversation-history" data-testid="chat-transcript" aria-live="polite">
                 {chatTurns.length ? chatTurns.map((turn) => (
                   <div className="chat-turn" key={turn.id}>
                     <div className="question-bubble" data-testid={`text-chat-question-${turn.id}`}>{turn.question}</div>
-                    {turn.reply ? (
-                      <article className="message-bubble" data-testid={`content-chat-answer-${turn.id}`}>
-                        <span className="bubble-label">{turn.reply.category} · Guía guardada</span>
-                        <p>{turn.reply.answer}</p>
-                      </article>
-                    ) : (
-                      <article className="message-bubble chat-fallback" data-testid={`content-chat-fallback-${turn.id}`}>
-                        <span className="bubble-label">WiseAI · Biblioteca operativa</span>
-                        <p>{chatFallback}</p>
-                      </article>
-                    )}
+                    <div className="assistant-response">
+                      <ValentinaPortrait className="assistant-response-avatar" />
+                      {turn.reply ? (
+                        <article className="message-bubble" data-testid={`content-chat-answer-${turn.id}`}>
+                          <span className="bubble-label">{turn.reply.category} · Guía guardada</span>
+                          <p>{turn.reply.answer}</p>
+                        </article>
+                      ) : (
+                        <article className="message-bubble chat-fallback" data-testid={`content-chat-fallback-${turn.id}`}>
+                          <span className="bubble-label">WiseAI · Biblioteca operativa</span>
+                          <p>{chatFallback}</p>
+                        </article>
+                      )}
+                    </div>
                   </div>
                 )) : (
                   <div className="chat-welcome" data-testid="chat-welcome">
-                    <span className="chat-welcome-avatar"><img src={valentinaAvatar} alt="" aria-hidden="true" /></span>
+                    <ValentinaPortrait className="chat-welcome-avatar" />
                     <h3>Hola, soy Valentina.</h3>
-                    <p>Escribe una consulta o elige una guía. Responderé usando contenido guardado por tu equipo.</p>
+                    <p>Consulta las guías operativas que tu equipo ya tiene preparadas.</p>
                     {isLoading ? <PromptRowSkeletons /> : isError ? (
                       <div className="error-box" role="alert"><span>No se pudieron cargar las guías.</span><button type="button" className="retry-button" onClick={() => void refetch()} data-testid="button-retry-chat-guides">Reintentar</button></div>
                     ) : (

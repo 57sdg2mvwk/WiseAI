@@ -1,7 +1,7 @@
 kind = "web"
 previewPath = "/"
 title = "WiseAI LiveChat"
-description = "Widget web de atención conversacional con respuestas automáticas, voz en español y avatar interactivo, inspirado en las capturas proporcionadas."
+description = "Widget de operaciones logísticas WiseAI con guías reutilizables en texto y un retrato animado de Valentina."
 version = "1.0.0"
 id = "artifacts/wiseai-livechat"
 router = "path"

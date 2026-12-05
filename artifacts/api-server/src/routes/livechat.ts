@@ -8,6 +8,7 @@ import {
 const router: IRouter = Router();
 const speechCache = new Map<string, string>();
 const MAX_CACHED_SPEECHES = 64;
+const DEEPGRAM_VOICE_MODEL = "aura-2-celeste-es";
 
 const replies = [
   {
@@ -72,7 +73,8 @@ router.post("/livechat/speak", async (req, res): Promise<void> => {
   }
 
   const text = parsed.data.text.trim();
-  const cachedAudio = speechCache.get(text);
+  const cacheKey = `${DEEPGRAM_VOICE_MODEL}:${text}`;
+  const cachedAudio = speechCache.get(cacheKey);
   if (cachedAudio) {
     res.json(
       SynthesizeLivechatSpeechResponse.parse({
@@ -85,7 +87,7 @@ router.post("/livechat/speak", async (req, res): Promise<void> => {
 
   try {
     const response = await fetch(
-      "https://api.deepgram.com/v1/speak?model=aura-2-helena-es&encoding=mp3",
+      `https://api.deepgram.com/v1/speak?model=${DEEPGRAM_VOICE_MODEL}`,
       {
         method: "POST",
         headers: {
@@ -111,7 +113,7 @@ router.post("/livechat/speak", async (req, res): Promise<void> => {
       const oldestText = speechCache.keys().next().value;
       if (oldestText) speechCache.delete(oldestText);
     }
-    speechCache.set(text, audioBase64);
+    speechCache.set(cacheKey, audioBase64);
     const result = SynthesizeLivechatSpeechResponse.parse({
       audioBase64,
       contentType: response.headers.get("content-type") ?? "audio/mpeg",

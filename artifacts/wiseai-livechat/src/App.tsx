@@ -19,7 +19,13 @@ const queryClient = new QueryClient();
 type Tab = 'inicio' | 'mensajes' | 'ayuda';
 
 type CachedSpeech = { audioBase64: string; contentType: string };
-const cacheKey = (reply: LivechatReply) => `wiseai-speech-${reply.id}`;
+const cacheKey = (reply: LivechatReply) => `wiseai-speech-celeste-v1-${reply.id}`;
+const welcomeSpeech: LivechatReply = {
+  id: 'valentina-welcome',
+  category: 'Asistente',
+  question: 'Presentación de Valentina',
+  answer: 'Hola, soy Valentina. Puedo orientarte con cotizaciones, aduanas, embarques y documentos.',
+};
 
 function readSpeech(reply: LivechatReply): CachedSpeech | null {
   try {
@@ -62,6 +68,7 @@ function Home() {
   const [category, setCategory] = useState('Todas');
   const [selectedReply, setSelectedReply] = useState<LivechatReply | null>(null);
   const [speechState, setSpeechState] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
+  const [activeSpeechId, setActiveSpeechId] = useState<string | null>(null);
   const [speechError, setSpeechError] = useState('');
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
@@ -82,41 +89,50 @@ function Home() {
   const chooseReply = (reply: LivechatReply) => {
     audioRef.current?.pause();
     setSpeechState('idle');
+    setActiveSpeechId(null);
     setSpeechError('');
     setSelectedReply(reply);
     setTab('mensajes');
   };
 
-  const playReply = async () => {
-    if (!selectedReply) return;
-    if (speechState === 'playing' && audioRef.current) {
+  const playReply = async (reply = selectedReply) => {
+    if (!reply) return;
+    if (speechState === 'playing' && audioRef.current && activeSpeechId === reply.id) {
       audioRef.current.pause();
       setSpeechState('idle');
+      setActiveSpeechId(null);
       return;
     }
+    audioRef.current?.pause();
     setSpeechState('loading');
+    setActiveSpeechId(reply.id);
     setSpeechError('');
     try {
-      let speech = readSpeech(selectedReply);
+      let speech = readSpeech(reply);
       if (!speech) {
-        const response = await speechMutation.mutateAsync({ data: { text: selectedReply.answer } });
+        const response = await speechMutation.mutateAsync({ data: { text: reply.answer } });
         speech = { audioBase64: response.audioBase64, contentType: response.contentType };
-        writeSpeech(selectedReply, speech);
+        writeSpeech(reply, speech);
       }
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
       const url = URL.createObjectURL(decodeSpeech(speech));
       objectUrlRef.current = url;
       const audio = new Audio(url);
       audioRef.current = audio;
-      audio.onended = () => setSpeechState('idle');
+      audio.onended = () => {
+        setSpeechState('idle');
+        setActiveSpeechId(null);
+      };
       audio.onerror = () => {
         setSpeechState('error');
+        setActiveSpeechId(null);
         setSpeechError('No se pudo reproducir el audio. Intenta nuevamente.');
       };
       await audio.play();
       setSpeechState('playing');
     } catch {
       setSpeechState('error');
+      setActiveSpeechId(null);
       setSpeechError('No fue posible generar la voz. Revisa tu conexión e inténtalo otra vez.');
     }
   };
@@ -190,7 +206,7 @@ function Home() {
           </div>
           <div className="header-actions">
             <div className="voice-presence"><span className="online-dot" aria-hidden="true" /><span>Asistente disponible</span></div>
-            <img className="avatar" src={valentinaAvatar} alt="Valentina, asistente operativa" data-testid="img-assistant-portrait" />
+            <img className={`avatar ${speechState === 'playing' ? 'speaking' : ''}`} src={valentinaAvatar} alt="Valentina, asistente operativa" data-testid="img-assistant-portrait" />
             <button type="button" className="widget-close" aria-label="Cerrar chat" onClick={() => setWidgetOpen(false)} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
           </div>
         </header>
@@ -207,8 +223,12 @@ function Home() {
                     <span className="eyebrow">Tu apoyo en operaciones</span>
                     <h2>Con gusto te ayudo.</h2>
                     <p>Soy Valentina, asistente operativa colombiana. Encuentra orientación concreta para el día a día de tu logística.</p>
+                    <button type="button" className="welcome-voice" onClick={() => void playReply(welcomeSpeech)} disabled={speechState === 'loading'} aria-label="Escuchar presentación de Valentina" data-testid="button-play-welcome">
+                      {activeSpeechId === welcomeSpeech.id && speechState === 'playing' ? <Pause size={14} /> : speechState === 'loading' ? <AudioLines size={14} /> : <Play size={13} fill="currentColor" />}
+                      <span>{activeSpeechId === welcomeSpeech.id && speechState === 'playing' ? 'Pausar voz' : 'Escuchar a Valentina'}</span>
+                    </button>
                   </div>
-                  <img src={valentinaAvatar} alt="" className="portrait-large" aria-hidden="true" />
+                  <img src={valentinaAvatar} alt="" className={`portrait-large ${activeSpeechId === welcomeSpeech.id && speechState === 'playing' ? 'speaking' : ''}`} aria-hidden="true" />
                 </article>
                 <article className="surface quick-card">
                   <div className="quick-title"><h3>Consultas frecuentes</h3><span className="quiet-label">Desde tu biblioteca</span></div>
@@ -240,11 +260,11 @@ function Home() {
                     <span className="bubble-label">{selectedReply.category} · Respuesta predefinida</span>
                     <p>{selectedReply.answer}</p>
                     <div className="voice-player">
-                      <button type="button" className="play-button" onClick={() => void playReply()} disabled={speechState === 'loading'} aria-label={speechState === 'playing' ? 'Pausar audio' : speechState === 'loading' ? 'Generando audio' : 'Reproducir respuesta en voz'} data-testid="button-play-answer">
-                        {speechState === 'playing' ? <Pause size={16} /> : speechState === 'loading' ? <AudioLines size={17} /> : <Play size={16} fill="currentColor" />}
+                      <button type="button" className="play-button" onClick={() => void playReply(selectedReply)} disabled={speechState === 'loading'} aria-label={activeSpeechId === selectedReply.id && speechState === 'playing' ? 'Pausar audio' : speechState === 'loading' ? 'Generando audio' : 'Reproducir respuesta en voz'} data-testid="button-play-answer">
+                        {activeSpeechId === selectedReply.id && speechState === 'playing' ? <Pause size={16} /> : speechState === 'loading' ? <AudioLines size={17} /> : <Play size={16} fill="currentColor" />}
                       </button>
-                      <div className="voice-label"><strong>{speechState === 'loading' ? 'Preparando voz…' : speechState === 'playing' ? 'Valentina está hablando' : 'Escuchar respuesta'}</strong><span>{speechState === 'playing' ? 'Reproducción en curso' : 'Voz en español · bajo demanda'}</span></div>
-                      <div className={`waveform ${speechState === 'playing' ? 'playing' : ''}`} aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ height: `${7 + (index * 7) % 13}px` }} />)}</div>
+                      <div className="voice-label"><strong>{speechState === 'loading' ? 'Preparando voz…' : activeSpeechId === selectedReply.id && speechState === 'playing' ? 'Valentina está hablando' : 'Escuchar respuesta'}</strong><span>{activeSpeechId === selectedReply.id && speechState === 'playing' ? 'Reproducción en curso' : 'Voz femenina · español colombiano'}</span></div>
+                      <div className={`waveform ${activeSpeechId === selectedReply.id && speechState === 'playing' ? 'playing' : ''}`} aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ height: `${7 + (index * 7) % 13}px` }} />)}</div>
                     </div>
                     {speechError && <p className="voice-error" role="alert" data-testid="error-speech">{speechError}</p>}
                   </article>

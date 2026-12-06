@@ -974,3 +974,92 @@ body {
 }
 .livechat:not(.livechat--messages) .retry-button { background:#171717; }
 .livechat:not(.livechat--messages) .retry-button:hover { background:#373735; }
+
+/* Jerarquía y microinteracciones para Mensajes */
+.livechat--messages .section-heading {
+  margin-bottom:7px;
+  padding-bottom:8px;
+  border-bottom:1px solid #e3e3e1;
+}
+.livechat--messages .chat-welcome { gap:9px; }
+.livechat--messages .chat-welcome-profile { gap:9px; }
+.livechat--messages .chat-welcome-copy { gap:4px; }
+.livechat--messages .chat-welcome h3 { font-size:13px; letter-spacing:-.015em; }
+.livechat--messages .chat-welcome p { max-width:230px; line-height:1.5; }
+.livechat--messages .chat-suggestions-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:1px 1px 0;
+  color:#656563;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.12em;
+  line-height:1.3;
+  text-transform:uppercase;
+}
+.livechat--messages .chat-suggestions-count {
+  color:#81817e;
+  font-size:7px;
+  font-weight:600;
+  letter-spacing:.06em;
+}
+.livechat--messages .chat-suggestions { gap:5px; }
+.livechat--messages .chat-suggestions button {
+  min-height:34px;
+  padding:6px 9px;
+  border-radius:9px;
+  box-shadow:0 2px 7px rgba(0,0,0,.03);
+  transition:transform .16s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+  animation:chat-suggestion-in .24s ease-out both;
+}
+.livechat--messages .chat-suggestions button:nth-child(2) { animation-delay:45ms; }
+.livechat--messages .chat-suggestions button:nth-child(3) { animation-delay:90ms; }
+.livechat--messages .chat-suggestions button:hover {
+  transform:translateY(-1px);
+  box-shadow:0 5px 12px rgba(0,0,0,.07);
+}
+.livechat--messages .chat-suggestions button:active { transform:scale(.99); }
+.livechat--messages .chat-suggestions button:focus-visible {
+  outline:2px solid #555;
+  outline-offset:2px;
+}
+.livechat--messages .chat-suggestions button span {
+  min-width:0;
+  gap:3px;
+  line-height:1.35;
+}
+.livechat--messages .chat-suggestions small {
+  font-size:7px;
+  letter-spacing:.11em;
+}
+.livechat--messages .chat-composer {
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.livechat--messages .chat-composer button:disabled {
+  color:#fff;
+  background:#b8b8b5;
+  opacity:1;
+}
+.livechat--messages .topbar { min-height:144px; padding:12px 14px 10px; }
+.livechat--messages .main-area { padding:8px 14px 6px; }
+.livechat--messages .conversation-history { gap:8px; padding:4px 0 2px; }
+.livechat--messages .section-heading { margin-bottom:4px; padding-bottom:5px; }
+.livechat--messages .chat-welcome { gap:7px; }
+.livechat--messages .chat-welcome-profile { gap:8px; }
+.livechat--messages .chat-welcome-copy { gap:3px; }
+.livechat--messages .chat-suggestions-heading {
+  margin:0 1px;
+  font-size:7px;
+  line-height:1.2;
+}
+.livechat--messages .chat-suggestions { gap:4px; }
+.livechat--messages .chat-suggestions button {
+  min-height:31px;
+  padding:4px 8px;
+}
+@keyframes chat-suggestion-in {
+  from { opacity:0; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}

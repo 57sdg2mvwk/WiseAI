@@ -497,6 +497,10 @@ function Home() {
                         <p>Consulta las guías operativas que tu equipo ya tiene preparadas.</p>
                       </div>
                     </div>
+                    <div className="chat-suggestions-heading">
+                      <span>Guías sugeridas</span>
+                      {!isLoading && !isError && <span className="chat-suggestions-count">{featuredReplies.length} {featuredReplies.length === 1 ? 'guía' : 'guías'}</span>}
+                    </div>
                     {isLoading ? <PromptRowSkeletons count={Math.min(featuredReplies.length || 3, 3)} /> : isError ? (
                       <div className="error-box" role="alert"><span>No se pudieron cargar las guías.</span><button type="button" className="retry-button" onClick={() => void refetch()} data-testid="button-retry-chat-guides">Reintentar</button></div>
                     ) : (

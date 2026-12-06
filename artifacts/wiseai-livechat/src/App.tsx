@@ -489,9 +489,13 @@ function Home() {
                   </div>
                 )) : (
                   <div className="chat-welcome" data-testid="chat-welcome">
-                    <AssistantPortrait className="chat-welcome-avatar" />
-                    <h3>Hola, soy Stephanie.</h3>
-                    <p>Consulta las guías operativas que tu equipo ya tiene preparadas.</p>
+                    <div className="chat-welcome-profile">
+                      <AssistantPortrait className="chat-welcome-avatar" />
+                      <div className="chat-welcome-copy">
+                        <h3>Hola, soy Stephanie.</h3>
+                        <p>Consulta las guías operativas que tu equipo ya tiene preparadas.</p>
+                      </div>
+                    </div>
                     {isLoading ? <PromptRowSkeletons /> : isError ? (
                       <div className="error-box" role="alert"><span>No se pudieron cargar las guías.</span><button type="button" className="retry-button" onClick={() => void refetch()} data-testid="button-retry-chat-guides">Reintentar</button></div>
                     ) : (

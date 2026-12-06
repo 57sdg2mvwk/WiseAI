@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
-import { ArrowRight, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, X } from 'lucide-react';
+import { ArrowRight, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, UserRound, X } from 'lucide-react';
 import stephaniePortraitPremium from './assets/stephanie-portrait-premium.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
 import {
@@ -474,7 +474,12 @@ function Home() {
               <div ref={conversationHistoryRef} className="conversation-history" data-testid="chat-transcript" aria-live="polite">
                 {chatTurns.length ? chatTurns.map((turn) => (
                   <div className="chat-turn" key={turn.id}>
-                    <div className="question-bubble" data-testid={`text-chat-question-${turn.id}`}>{turn.question}</div>
+                    <div className="chat-user-message">
+                      <div className="question-bubble" data-testid={`text-chat-question-${turn.id}`}>{turn.question}</div>
+                      <span className="chat-user-avatar" aria-hidden="true" data-testid={`avatar-chat-user-${turn.id}`}>
+                        <UserRound size={13} strokeWidth={2} />
+                      </span>
+                    </div>
                     <div className="assistant-response">
                       <AssistantPortrait className="assistant-response-avatar" />
                       {turn.status === 'pending' ? (

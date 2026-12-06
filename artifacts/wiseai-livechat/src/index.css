@@ -557,6 +557,20 @@ body {
 .livechat--messages .section-heading h2 { font-size:16px; }
 .livechat--messages .conversation-history { gap:10px; padding:6px 1px 5px; }
 .livechat--messages .question-bubble { padding:9px 11px; border-radius:13px 13px 4px 13px; }
+.chat-user-message { width:100%; display:flex; align-items:flex-end; justify-content:flex-end; gap:6px; }
+.chat-user-message .question-bubble { max-width:min(88%,calc(100% - 30px)); margin:0; }
+.chat-user-avatar {
+  width:24px;
+  height:24px;
+  display:grid;
+  flex:none;
+  place-items:center;
+  border:1px solid #c7d7c8;
+  border-radius:50%;
+  color:#426b4e;
+  background:linear-gradient(145deg,#f1f5ed,#dce9dc);
+  box-shadow:0 2px 6px rgba(29,39,33,.1);
+}
 .livechat--messages .message-bubble { border-color:#e5e3d9; background:#fffefa; box-shadow:0 4px 12px rgba(25,35,30,.05); }
 .livechat--messages .message-bubble p { color:#344039; font-size:12px; line-height:1.7; }
 .livechat--messages .chat-welcome { gap:5px 8px; padding:5px 0; }
@@ -615,6 +629,7 @@ body {
 @media (max-width:360px) {
   .livechat { right:10px; bottom:70px; width:min(330px,calc(100vw - 20px)); height:min(570px,calc(100dvh - 88px)); }
   .main-area { padding-right:11px; padding-left:11px; }
+  .chat-user-avatar { width:22px; height:22px; }
   .operation-card { grid-template-columns:22px minmax(0,1fr) 11px; gap:4px; }
   .operation-icon { width:22px; height:22px; }
   .operation-count { display:none; }

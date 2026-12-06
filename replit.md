@@ -44,6 +44,8 @@ La conversación de Mensajes usa coincidencia local con respuestas guardadas; la
 
 ## User preferences
 
+- La interfaz del widget debe priorizar tonos oscuros y alto contraste; evitar que el verde domine el diseño.
+
 _Populate as you build — explicit user instructions worth remembering across sessions._
 
 ## Gotchas

@@ -5,9 +5,10 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
-import { ArrowRight, Bell, BellRing, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, X } from 'lucide-react';
+import { ArrowRight, BellRing, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, X } from 'lucide-react';
 import valentinaAvatar from './assets/valentina-avatar-3d.jpg';
 import valentinaAvatarBlink from './assets/valentina-avatar-3d-blink.jpg';
+import stephaniePortraitPremium from './assets/stephanie-portrait-premium.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
 import {
   Route,
@@ -74,6 +75,19 @@ function AssistantPortrait({ className = '', label, testId }: { className?: stri
     >
       <img className="valentina-portrait__open" src={valentinaAvatar} alt="" aria-hidden="true" />
       <img className="valentina-portrait__blink" src={valentinaAvatarBlink} alt="" aria-hidden="true" />
+    </span>
+  );
+}
+
+function WelcomePortrait() {
+  return (
+    <span
+      className="valentina-portrait portrait-large portrait-large--executive"
+      role="img"
+      aria-label="Stephanie, asistente de operaciones"
+      data-testid="img-stephanie-welcome"
+    >
+      <img src={stephaniePortraitPremium} alt="" aria-hidden="true" />
     </span>
   );
 }
@@ -322,29 +336,21 @@ function Home() {
     <main className="app-shell">
       {widgetOpen ? <section className="livechat" aria-label="Asistente de operaciones WiseAI">
         <header className="topbar">
-          <div>
+          <div className="topbar-topline">
             <div className="brand-lockup">
               <img className="brand-mark" src={wiseaiLogoMark} alt="" aria-hidden="true" />
               <div><div className="brand-name">WISEAI</div><span className="brand-context">Logística · Operaciones</span></div>
             </div>
-            <div className="assistant-intro">
-              <h1>{tab === 'mensajes' ? 'Conversación operativa' : tab === 'ayuda' ? 'Soporte logístico' : 'Centro de operaciones'}</h1>
+            <div className="header-actions">
+              <div className="assistant-presence"><span className="online-dot" aria-hidden="true" /><span>Asistente disponible</span></div>
+              <AssistantPortrait className="avatar" label="Stephanie, ejecutiva IA de WiseAI" testId="img-assistant-portrait" />
+              <button type="button" className="widget-close" aria-label="Minimizar asistente" title="Minimizar asistente" onClick={() => setWidgetOpen(false)} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
             </div>
           </div>
-          <div className="header-actions">
-            <div className="assistant-presence"><span className="online-dot" aria-hidden="true" /><span>Asistente disponible</span></div>
-            <button
-              type="button"
-              className={`notification-trigger ${unreadMessageCount ? 'has-unread' : ''}`}
-              aria-label={`Abrir mensajes${unreadMessageCount ? `, ${unreadMessageCount} nuevos` : ''}`}
-              onClick={() => { setTab('mensajes'); markMessagesRead(); }}
-              data-testid="button-message-notifications"
-            >
-              {unreadMessageCount ? <BellRing size={15} aria-hidden="true" /> : <Bell size={15} aria-hidden="true" />}
-              {unreadMessageCount > 0 && <span className="notification-count">{unreadMessageCount > 9 ? '9+' : unreadMessageCount}</span>}
-            </button>
-            <AssistantPortrait className="avatar" label="Stephanie, ejecutiva IA de WiseAI" testId="img-assistant-portrait" />
-            <button type="button" className="widget-close" aria-label="Minimizar asistente" title="Minimizar asistente" onClick={() => setWidgetOpen(false)} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
+          <div className={`assistant-intro ${tab === 'inicio' ? 'assistant-intro--home' : ''}`}>
+            <span className="header-greeting">{tab === 'inicio' ? '¡HOLA!' : tab === 'mensajes' ? 'MENSAJES' : 'SOPORTE LOGÍSTICO'}</span>
+            <h1>{tab === 'mensajes' ? 'Conversación operativa' : tab === 'ayuda' ? 'Soporte logístico' : '¿Cómo podemos ayudarte?'}</h1>
+            <p>{tab === 'mensajes' ? 'Consulta respuestas operativas guardadas.' : tab === 'ayuda' ? 'Encuentra guías por proceso operativo.' : 'Guías y orientación para tu operación logística.'}</p>
           </div>
         </header>
 
@@ -355,13 +361,13 @@ function Home() {
                 <div><span className="eyebrow">Asistencia para tu operación</span><h2>¿Qué necesitas resolver?</h2><p>Encuentra orientación por proceso logístico.</p></div>
               </div>
               <div className="home-grid">
-                <article className="welcome-card" data-testid="card-assistant-welcome">
+                <article className="welcome-card welcome-card--executive" data-testid="card-assistant-welcome">
                   <div className="welcome-copy">
                     <span className="eyebrow">Asistente de operaciones</span>
                     <h2>Stephanie te orienta.</h2>
                     <p>Guías prácticas para cotizaciones, aduana, embarques y documentos.</p>
                   </div>
-                  <AssistantPortrait className="portrait-large" />
+                  <WelcomePortrait />
                 </article>
               </div>
               <section className="operation-section" aria-labelledby="operation-section-title">

@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --background: 42 35% 96%;
+  --foreground: 220 19% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 19% 17%;
+  --primary: 155 53% 30%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 40 17% 92%;
+  --muted-foreground: 215 10% 49%;
+  --border: 40 17% 86%;
+  --radius: 0.75rem;
+}
+
+* { box-sizing: border-box; }

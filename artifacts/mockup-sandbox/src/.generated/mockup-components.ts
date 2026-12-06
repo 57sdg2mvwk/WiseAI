@@ -3,10 +3,14 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/wiseai-chat/AvatarConversation.tsx": () => import("../components/mockups/wiseai-chat/AvatarConversation.tsx"),
   "./components/mockups/wiseai-chat/Current.tsx": () => import("../components/mockups/wiseai-chat/Current.tsx"),
+  "./components/mockups/wiseai-header/HeaderCurrent.tsx": () => import("../components/mockups/wiseai-header/HeaderCurrent.tsx"),
+  "./components/mockups/wiseai-header/HeaderProfessional.tsx": () => import("../components/mockups/wiseai-header/HeaderProfessional.tsx"),
   "./components/mockups/wiseai-home/CurrentHome.tsx": () => import("../components/mockups/wiseai-home/CurrentHome.tsx"),
   "./components/mockups/wiseai-home/OperationsHome.tsx": () => import("../components/mockups/wiseai-home/OperationsHome.tsx"),
   "./components/mockups/wiseai-logistics/Current.tsx": () => import("../components/mockups/wiseai-logistics/Current.tsx"),
   "./components/mockups/wiseai-logistics/WiseAIEnterprise.tsx": () => import("../components/mockups/wiseai-logistics/WiseAIEnterprise.tsx"),
+  "./components/mockups/wiseai-stephanie/Current.tsx": () => import("../components/mockups/wiseai-stephanie/Current.tsx"),
+  "./components/mockups/wiseai-stephanie/ExecutivePortrait.tsx": () => import("../components/mockups/wiseai-stephanie/ExecutivePortrait.tsx"),
   "./components/mockups/wiseai-support/SupportCurrent.tsx": () => import("../components/mockups/wiseai-support/SupportCurrent.tsx"),
   "./components/mockups/wiseai-support/SupportOperations.tsx": () => import("../components/mockups/wiseai-support/SupportOperations.tsx")
 };

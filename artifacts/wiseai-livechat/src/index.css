@@ -44,22 +44,21 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 
 .app-shell { min-height: 100dvh; position: relative; padding: 0; }
 .livechat { position: fixed; z-index: 100; right: 22px; bottom: 86px; width: min(330px, calc(100vw - 24px)); height: min(570px, calc(100dvh - 110px)); min-height: 420px; display: grid; grid-template-rows: auto minmax(0,1fr) auto; overflow: hidden; border: 1px solid #d7e3da; border-radius: 18px; background: #fbfcfa; box-shadow: 0 20px 54px rgba(17, 43, 36, .2), 0 3px 10px rgba(17,43,36,.06); }
-.topbar { min-height: 112px; position: relative; padding: 15px 15px 12px; color: white; background:radial-gradient(ellipse at 88% 0%,rgba(79,150,112,.22),transparent 42%),linear-gradient(135deg,#102725,#182e2b 62%,#1b3630); display: flex; align-items: flex-start; justify-content: space-between; overflow: hidden; }
-.topbar::after { content:""; position:absolute; left:0; right:0; bottom:0; height:26px; background:linear-gradient(0deg, rgba(232,243,236,.11), transparent); pointer-events:none; }
+.topbar { min-height:165px; position:relative; display:block; overflow:hidden; padding:15px 15px 16px; color:#f7f5ef; background:radial-gradient(ellipse at 92% 3%,rgba(179,157,126,.16),transparent 44%),linear-gradient(132deg,#0d1111 0%,#151b1a 58%,#202725 100%); }
+.topbar::before { content:""; position:absolute; right:-60px; bottom:-123px; width:250px; height:250px; border:1px solid rgba(217,205,184,.08); border-radius:50%; box-shadow:0 0 0 22px rgba(217,205,184,.025),0 0 0 48px rgba(217,205,184,.02); pointer-events:none; }
+.topbar::after { content:""; position:absolute; right:0; bottom:0; left:0; height:1px; background:linear-gradient(90deg,transparent,rgba(201,183,150,.5),transparent); pointer-events:none; }
+.topbar-topline { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .brand-lockup { position:relative; z-index:1; display:flex; gap:10px; align-items:center; }
 .brand-mark { width:27px; height:27px; object-fit:contain; filter:drop-shadow(0 1px 2px rgba(0,0,0,.15)); }
 .brand-name { font:800 12px 'Manrope',sans-serif; letter-spacing:.12em; color:#f3f8f4; }
 .brand-context { display:block; margin-top:3px; color:#a8c2b3; font-size:8px; letter-spacing:.14em; text-transform:uppercase; }
-.assistant-intro { margin-left:0; margin-top:8px; position:relative; z-index:1; }
-.assistant-intro h1 { margin:0; font:800 16px/1.18 'Manrope',sans-serif; letter-spacing:-.035em; }
-.assistant-intro p { margin:4px 0 0; color:#c0d1c8; font-size:9px; }
+.assistant-intro { position:relative; z-index:1; max-width:275px; margin-top:19px; }
+.header-greeting { color:#d7c8a9; font-size:8px; font-weight:700; letter-spacing:.18em; }
+.assistant-intro h1 { max-width:245px; margin:6px 0 0; color:#f7f6f1; font:800 21px/1.08 'Manrope',sans-serif; letter-spacing:-.045em; }
+.assistant-intro p { margin:8px 0 0; color:#b4beb7; font-size:9px; line-height:1.45; }
 .header-actions { position:relative; z-index:1; display:flex; align-items:center; gap:7px; }
 .assistant-presence { display:flex; align-items:center; gap:9px; color:#d1d8d4; font-size:10px; }
 .assistant-presence span:not(.online-dot) { display:none; }
-.notification-trigger { position:relative; width:30px; height:30px; flex:none; display:grid; place-items:center; border:1px solid rgba(255,255,255,.17); border-radius:50%; color:#dbe5de; background:rgba(255,255,255,.055); transition:background .18s,border-color .18s,transform .18s; }
-.notification-trigger:hover { transform:translateY(-1px); border-color:rgba(255,255,255,.32); color:#fff; background:rgba(255,255,255,.13); }
-.notification-trigger.has-unread { color:#f4d6b9; }
-.notification-count { position:absolute; top:-5px; right:-5px; min-width:15px; height:15px; display:grid; place-items:center; padding:0 3px; border:1.5px solid #18332c; border-radius:99px; color:#fff; background:#cf6448; font-size:7px; font-weight:800; line-height:1; }
 .valentina-portrait { position:relative; display:block; flex:none; overflow:hidden; isolation:isolate; }
 .valentina-portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
 .valentina-portrait__open { animation:valentina-breathe 6s ease-in-out infinite; transform-origin:50% 72%; }
@@ -90,6 +89,15 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .welcome-copy p { margin:0; max-width:190px; color:#61766a; font-size:10px; line-height:1.45; }
 .portrait-large { position:absolute; z-index:1; width:100px; height:136px; right:0; bottom:-8px; border-radius:62px 62px 11px 11px; mask-image:linear-gradient(180deg,#000 72%,transparent 100%); transform:rotateY(-7deg); filter:drop-shadow(-8px 4px 10px rgba(37,77,55,.16)); animation:portrait-drift 6s ease-in-out infinite; }
 .portrait-large img { object-position:center 24%; }
+.welcome-card--executive { min-height:148px; border:1px solid rgba(213,202,177,.23); background:radial-gradient(ellipse 135px 150px at 88% 54%,rgba(193,164,121,.13),transparent 73%),linear-gradient(135deg,#131716,#202624 72%,#282e2b); box-shadow:0 13px 30px rgba(22,27,25,.18); }
+.welcome-card--executive::before { content:""; position:absolute; z-index:0; right:70px; bottom:-80px; width:165px; height:205px; border:1px solid rgba(218,203,178,.08); border-radius:50%; box-shadow:0 0 0 17px rgba(218,203,178,.025); pointer-events:none; }
+.welcome-card--executive .welcome-copy { flex-basis:calc(100% - 108px); width:calc(100% - 108px); max-width:calc(100% - 108px); }
+.welcome-card--executive .welcome-copy .eyebrow { color:#c8b899; }
+.welcome-card--executive .welcome-copy h2 { max-width:175px; color:#f5f3ec; font-size:19px; }
+.welcome-card--executive .welcome-copy p { max-width:170px; color:#c1c8c2; font-size:9px; line-height:1.48; }
+.portrait-large--executive { width:120px; height:154px; right:-2px; bottom:-9px; border-radius:70px 70px 11px 11px; mask-image:linear-gradient(180deg,#000 84%,transparent 100%); transform:none; filter:drop-shadow(-8px 3px 13px rgba(0,0,0,.32)); animation:none; }
+.portrait-large--executive img { object-position:center 23%; }
+.portrait-large--executive::after { border-color:rgba(231,221,204,.2); background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 38%,rgba(7,9,9,.12)); }
 .operation-section { margin-top:12px; }
 .operation-section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin:0 1px 7px; }
 .operation-section-head > div { min-width:0; }
@@ -274,12 +282,18 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 
 @media (max-width:700px) {
   .livechat { right:12px; bottom:76px; width:min(330px,calc(100vw - 24px)); height:min(570px,calc(100dvh - 98px)); min-height:420px; }
-  .topbar { min-height:112px; padding:14px 13px 11px; }
+  .topbar { min-height:165px; padding:14px 13px 15px; }
+  .assistant-intro { margin-top:18px; }
+  .assistant-intro h1 { font-size:20px; }
   .widget-close { width:30px; height:30px; }
   .main-area { padding:14px 12px 18px; }
   .welcome-card { min-height:128px; padding:12px; }
   .portrait-large { width:96px; height:130px; }
   .welcome-copy { flex-basis:calc(100% - 94px); width:calc(100% - 94px); max-width:calc(100% - 94px); }
+  .welcome-card--executive { min-height:144px; }
+  .welcome-card--executive .welcome-copy { flex-basis:calc(100% - 100px); width:calc(100% - 100px); max-width:calc(100% - 100px); }
+  .welcome-card--executive .welcome-copy h2 { font-size:18px; }
+  .portrait-large--executive { width:112px; height:146px; }
   .quick-card { padding:12px; }
   .quick-card--home { padding:10px; }
   .operation-section { margin-top:10px; }
@@ -294,10 +308,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 
 @media (max-height:560px) {
   .livechat { height:calc(100dvh - 94px); min-height:360px; }
-  .topbar { min-height:100px; padding-top:10px; padding-bottom:9px; }
+  .topbar { min-height:154px; padding-top:10px; padding-bottom:11px; }
+  .assistant-intro { margin-top:15px; }
   .main-area { padding-top:10px; padding-bottom:10px; }
   .welcome-card { min-height:120px; }
   .portrait-large { height:124px; }
+  .welcome-card--executive { min-height:136px; }
+  .portrait-large--executive { height:138px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

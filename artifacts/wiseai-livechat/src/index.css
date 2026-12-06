@@ -424,8 +424,8 @@ body {
 }
 .section-heading { margin-bottom:8px; }
 .eyebrow { color:#547b63; font-size:8px; letter-spacing:.16em; }
-.section-heading h2 { margin-top:5px; color:#20382e; font-size:16px; }
-.section-heading p { color:#718077; font-size:10px; }
+.section-heading h2 { margin-top:5px; color:#20382e; font-size:17px; }
+.section-heading p { color:#627168; font-size:10px; }
 .welcome-card--executive {
   min-height:132px;
   padding:11px;
@@ -437,9 +437,20 @@ body {
   box-shadow:0 12px 28px rgba(22,27,25,.16);
 }
 .welcome-card--executive .welcome-copy { flex-basis:calc(100% - 106px); width:calc(100% - 106px); max-width:calc(100% - 106px); }
-.welcome-card--executive .welcome-copy .eyebrow { font-size:7px; letter-spacing:.1em; white-space:nowrap; }
+.welcome-card--executive .welcome-copy .eyebrow { font-size:7px; letter-spacing:.08em; white-space:nowrap; }
 .welcome-card--executive .welcome-copy h2 { font-size:17px; }
 .welcome-card--executive .welcome-copy p { max-width:170px; font-size:9px; line-height:1.5; }
+.welcome-card--executive .welcome-cta {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-top:3px;
+  color:#d1e2d2;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+.welcome-card--executive:hover .welcome-cta { color:#f0f5eb; }
 .portrait-large--executive {
   width:104px;
   height:130px;
@@ -479,8 +490,8 @@ body {
 }
 .operation-card:hover { border-color:#a9c0ad; background:#f4f8f1; box-shadow:0 5px 14px rgba(32,66,43,.07); }
 .operation-icon { width:25px; height:25px; border-radius:8px; color:#4e765c; background:#eaf1e8; }
-.operation-copy strong { color:#304238; font-size:9px; }
-.operation-copy small { color:#818d83; font-size:7px; }
+.operation-copy strong { color:#2d4035; font-size:10px; }
+.operation-copy small { display:none; }
 .operation-count { padding:3px 5px; color:#637667; background:#edf2ea; font-size:8px; }
 .quick-card--home { margin-top:8px; padding:9px; border-radius:12px; }
 .quick-card--home .quick-title h3 { color:#304238; font-size:11px; }

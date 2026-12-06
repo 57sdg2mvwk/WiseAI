@@ -411,14 +411,15 @@ function Home() {
           {tab === 'inicio' && (
             <>
               <div className="section-heading">
-                <div><span className="eyebrow">Asistencia para tu operación</span><h2>¿Qué necesitas resolver?</h2><p>Encuentra orientación por proceso logístico.</p></div>
+                <div><span className="eyebrow">Centro operativo</span><h2>¿Qué necesitas resolver?</h2><p>Guías de tu equipo, organizadas por proceso.</p></div>
               </div>
               <div className="home-grid">
                 <button type="button" className="welcome-card welcome-card--executive" onClick={startChatFromWelcome} aria-label="Abrir Mensajes para iniciar un chat con Stephanie" data-testid="card-assistant-welcome">
                   <div className="welcome-copy">
-                    <span className="eyebrow">Asistente de operaciones</span>
+                    <span className="eyebrow">Stephanie · Ejecutiva IA</span>
                     <h2>Stephanie te orienta.</h2>
-                    <p>Guías prácticas para cotizaciones, aduana, embarques y documentos.</p>
+                    <p>Guías claras para cotizaciones, aduana, embarques y documentos.</p>
+                    <span className="welcome-cta">Iniciar conversación <ArrowRight size={12} aria-hidden="true" /></span>
                   </div>
                   <WelcomePortrait />
                 </button>
@@ -455,7 +456,7 @@ function Home() {
               {!isError && (
                 <article className="surface quick-card quick-card--home">
                   <div className="quick-title">
-                    <div><h3>Empieza con una guía</h3><span className="quiet-label">Respuestas preparadas por tu equipo</span></div>
+                    <div><h3>Guías recomendadas</h3><span className="quiet-label">Respuestas operativas de tu equipo</span></div>
                     <button type="button" className="home-library-link" onClick={openLibrary} data-testid="button-open-guide-library">Ver biblioteca <ArrowRight size={13} aria-hidden="true" /></button>
                   </div>
                   {isLoading ? <PromptRowSkeletons /> : featuredReplies.length ? (

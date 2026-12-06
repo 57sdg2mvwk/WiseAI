@@ -43,7 +43,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 ::selection { background: #d2e9da; color: #1f4f3e; }
 
 .app-shell { min-height: 100dvh; position: relative; padding: 0; }
-.livechat { position: fixed; z-index: 100; right: 22px; bottom: 86px; width: min(330px, calc(100vw - 24px)); height: min(570px, calc(100dvh - 110px)); min-height: 420px; display: grid; grid-template-rows: auto minmax(0,1fr) auto; overflow: hidden; border: 1px solid #d7e3da; border-radius: 18px; background: #fbfcfa; box-shadow: 0 20px 54px rgba(17, 43, 36, .2), 0 3px 10px rgba(17,43,36,.06); }
+.livechat { position: fixed; z-index: 100; right: 22px; bottom: 86px; width: min(316px, calc(100vw - 24px)); height: min(545px, calc(100dvh - 110px)); min-height: 400px; display: grid; grid-template-rows: auto minmax(0,1fr) auto; overflow: hidden; border: 1px solid #d7e3da; border-radius: 18px; background: #fbfcfa; box-shadow: 0 20px 54px rgba(17, 43, 36, .2), 0 3px 10px rgba(17,43,36,.06); }
 .topbar { min-height:165px; position:relative; display:block; overflow:hidden; padding:15px 15px 16px; color:#f7f5ef; background:radial-gradient(ellipse at 92% 3%,rgba(179,157,126,.16),transparent 44%),linear-gradient(132deg,#0d1111 0%,#151b1a 58%,#202725 100%); }
 .topbar::before { content:""; position:absolute; right:-60px; bottom:-123px; width:250px; height:250px; border:1px solid rgba(217,205,184,.08); border-radius:50%; box-shadow:0 0 0 22px rgba(217,205,184,.025),0 0 0 48px rgba(217,205,184,.02); pointer-events:none; }
 .topbar::after { content:""; position:absolute; right:0; bottom:0; left:0; height:1px; background:linear-gradient(90deg,transparent,rgba(201,183,150,.5),transparent); pointer-events:none; }
@@ -304,7 +304,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .help-panel { max-width:680px; margin:0 auto; }
 
 @media (max-width:700px) {
-  .livechat { right:12px; bottom:76px; width:min(330px,calc(100vw - 24px)); height:min(570px,calc(100dvh - 98px)); min-height:420px; }
+  .livechat { right:12px; bottom:76px; width:min(316px,calc(100vw - 24px)); height:min(545px,calc(100dvh - 98px)); min-height:400px; }
   .topbar { min-height:165px; padding:14px 13px 15px; }
   .assistant-intro { margin-top:18px; }
   .assistant-intro h1 { font-size:20px; }
@@ -391,9 +391,9 @@ body {
 .livechat {
   right:22px;
   bottom:86px;
-  width:min(330px,calc(100vw - 24px));
-  height:min(570px,calc(100dvh - 110px));
-  min-height:420px;
+  width:min(316px,calc(100vw - 24px));
+  height:min(545px,calc(100dvh - 110px));
+  min-height:400px;
   border:1px solid #d4ddd4;
   border-radius:18px;
   background:#faf9f4;
@@ -624,9 +624,9 @@ body {
   .livechat {
     right:12px;
     bottom:76px;
-    width:min(330px,calc(100vw - 24px));
-    height:min(570px,calc(100dvh - 98px));
-    min-height:420px;
+    width:min(316px,calc(100vw - 24px));
+    height:min(545px,calc(100dvh - 98px));
+    min-height:400px;
     border-radius:18px;
   }
   .topbar { min-height:154px; padding:13px 14px; }
@@ -642,7 +642,7 @@ body {
   .livechat--messages .main-area { padding:10px 14px 8px; }
 }
 @media (max-width:360px) {
-  .livechat { right:10px; bottom:70px; width:min(330px,calc(100vw - 20px)); height:min(570px,calc(100dvh - 88px)); }
+  .livechat { right:10px; bottom:70px; width:min(316px,calc(100vw - 20px)); height:min(545px,calc(100dvh - 88px)); }
   .main-area { padding-right:11px; padding-left:11px; }
   .chat-user-avatar { width:22px; height:22px; }
   .operation-card { grid-template-columns:22px minmax(0,1fr) 11px; gap:4px; }

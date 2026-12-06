@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --background: 42 35% 96%;
+  --foreground: 220 19% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 19% 17%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 19% 17%;
+  --primary: 155 53% 30%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 42 28% 91%;
+  --secondary-foreground: 220 18% 24%;
+  --muted: 40 17% 92%;
+  --muted-foreground: 215 10% 49%;
+  --accent: 158 43% 92%;
+  --accent-foreground: 155 53% 24%;
+  --destructive: 0 69% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 17% 86%;
+  --input: 40 17% 86%;
+  --ring: 155 53% 30%;
+  --radius: 0.75rem;
+}
+
+* { box-sizing: border-box; }
+html { min-width:320px; min-height:100%; background:#f3f1eb; }
+body { margin:0; min-width:320px; min-height:100dvh; font-family:'DM Sans',sans-serif; color:#252b32; background:radial-gradient(ellipse at 12% 10%,rgba(206,223,210,.48),transparent 34rem),#f3f1eb; -webkit-font-smoothing:antialiased; }
+button,input { font:inherit; }
+button { cursor:pointer; }

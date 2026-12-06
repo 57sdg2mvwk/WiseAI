@@ -1,0 +1,38 @@
+.stephanie-depth-stage .welcome-card--depth { perspective:1000px; transform-style:preserve-3d; transition:box-shadow .35s ease,border-color .35s ease; }
+.stephanie-depth-stage .welcome-card--depth::before { right:56px; bottom:-87px; width:180px; height:215px; border-color:rgba(220,205,177,.14); box-shadow:0 0 0 18px rgba(218,203,178,.04),0 0 36px rgba(196,165,120,.08); }
+.stephanie-depth-stage .welcome-card--depth .welcome-copy { transform:translateZ(12px); }
+.stephanie-depth-stage .portrait-large--depth {
+  --portrait-tilt-x:0deg;
+  --portrait-tilt-y:0deg;
+  transform:perspective(760px) rotateX(var(--portrait-tilt-x)) rotateY(calc(-7deg + var(--portrait-tilt-y))) translateZ(22px);
+  transform-origin:50% 74%;
+  transform-style:preserve-3d;
+  filter:drop-shadow(-12px 8px 17px rgba(0,0,0,.38));
+  will-change:transform;
+  transition:transform .24s cubic-bezier(.2,.7,.25,1),filter .35s ease;
+  animation:portrait-depth-float 5.6s ease-in-out infinite;
+}
+.stephanie-depth-stage .portrait-large--depth img { transform:translateZ(12px) scale(1.045); transform-origin:50% 78%; animation:portrait-depth-breathe 6.2s ease-in-out infinite; }
+.stephanie-depth-stage .portrait-large--depth::after {
+  border-color:rgba(239,225,203,.34);
+  background:linear-gradient(112deg,rgba(255,255,255,.04) 22%,rgba(255,255,255,.16) 44%,transparent 59%),linear-gradient(140deg,rgba(255,255,255,.08),transparent 38%,rgba(7,9,9,.16));
+  background-size:220% 100%,100% 100%;
+  background-position:110% 0,0 0;
+  animation:portrait-depth-sheen 8.5s ease-in-out infinite;
+}
+.stephanie-depth-stage .portrait-large--depth:hover { filter:drop-shadow(-15px 11px 22px rgba(0,0,0,.44)); }
+
+@keyframes portrait-depth-float { 0%,100% { translate:0 0; } 50% { translate:0 -3px; } }
+@keyframes portrait-depth-breathe { 0%,100% { transform:translateZ(12px) scale(1.045); } 50% { transform:translateZ(15px) scale(1.06); } }
+@keyframes portrait-depth-sheen { 0%,18%,100% { background-position:110% 0,0 0; } 58% { background-position:-25% 0,0 0; } }
+
+@media (prefers-reduced-motion:reduce) {
+  .stephanie-depth-stage .portrait-large--depth,
+  .stephanie-depth-stage .portrait-large--depth img,
+  .stephanie-depth-stage .portrait-large--depth::after {
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+    translate:none!important;
+  }
+}

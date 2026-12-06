@@ -30,7 +30,7 @@ Widget de ayuda logística con respuestas reutilizables en texto y avisos breves
 
 - El chat responde en texto desde las guías guardadas, sin generar una respuesta nueva con IA por mensaje.
 - Las respuestas nuevas emiten un tono breve y no verbal; el chat no convierte sus respuestas en voz. Si se añaden audios de respuesta, serán clips predefinidos asociados a guías específicas.
-- Stephanie usa un retrato renderizado con microanimación CSS de parpadeo; no es un modelo 3D riggeado con captura facial.
+- Stephanie usa un retrato renderizado con microanimaciones CSS de parpadeo y profundidad visual 3D; no es un modelo 3D riggeado ni usa captura facial.
 
 ## Product
 
@@ -45,6 +45,7 @@ La conversación de Mensajes usa coincidencia local con respuestas guardadas; la
 ## User preferences
 
 - La interfaz del widget debe priorizar tonos oscuros y alto contraste; evitar que el verde domine el diseño.
+- El encabezado debe mostrar las iniciales C, E y S; no debe mostrar una foto de Stephanie arriba.
 
 _Populate as you build — explicit user instructions worth remembering across sessions._
 

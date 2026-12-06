@@ -1,0 +1,5 @@
+.wh-pro-team { display:flex; align-items:center; padding-left:5px; }
+.wh-pro-team__initial { width:27px; height:27px; position:relative; display:grid; flex:none; place-items:center; margin-left:-5px; border:2px solid #171c1a; border-radius:50%; font:800 9px 'Manrope',sans-serif; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+.wh-pro-team__initial--cesar { color:#26251f; background:#ddd7ca; }
+.wh-pro-team__initial--edgard { color:#1b2421; background:#aab4b0; }
+.wh-pro-team__initial--stephanie { color:#29251f; background:#c8b899; }

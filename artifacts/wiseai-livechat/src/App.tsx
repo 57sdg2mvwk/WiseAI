@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useRef, useState } from 'react';
+import { type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -6,8 +6,6 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
 import { ArrowRight, BellRing, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, X } from 'lucide-react';
-import valentinaAvatar from './assets/valentina-avatar-3d.jpg';
-import valentinaAvatarBlink from './assets/valentina-avatar-3d-blink.jpg';
 import stephaniePortraitPremium from './assets/stephanie-portrait-premium.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
 import {
@@ -21,8 +19,9 @@ const queryClient = new QueryClient();
 
 type Tab = 'inicio' | 'mensajes' | 'ayuda';
 
-type ChatTurn = { id: number; question: string; reply: LivechatReply | null };
+type ChatTurn = { id: number; question: string; reply: LivechatReply | null; status: 'pending' | 'complete' };
 const chatFallback = 'No encuentro una guía guardada para esa consulta. Prueba con otra palabra o elige una guía operativa.';
+const chatResponseDelayMs = 650;
 const chatStopWords = new Set(['como', 'donde', 'cuando', 'quiero', 'necesito', 'puedes', 'puedo', 'ayuda', 'favor', 'para', 'por', 'con', 'una', 'uno', 'unos', 'unas', 'que', 'del', 'los', 'las', 'el', 'la', 'un', 'mi', 'mis', 'me', 'se', 'es', 'en', 'y', 'o', 'a', 'de']);
 const operationOrder = ['Cotizaciones', 'Aduana', 'Embarques', 'Documentos'];
 const operationIcons = {
@@ -37,11 +36,11 @@ const operationSummaries: Record<string, string> = {
   Embarques: 'Seguimiento',
   Documentos: 'Buscar archivos',
 };
-function playMessageChime() {
+function playMessageChime(delayMs = 0) {
   if (typeof window === 'undefined' || !window.AudioContext) return false;
   try {
     const context = new window.AudioContext();
-    const startAt = context.currentTime + 0.02;
+    const startAt = context.currentTime + Math.max(0.02, delayMs / 1000);
     [784, 1046].forEach((frequency, index) => {
       const noteStart = startAt + index * 0.105;
       const oscillator = context.createOscillator();
@@ -57,7 +56,7 @@ function playMessageChime() {
       oscillator.stop(noteStart + 0.18);
     });
     void context.resume().catch(() => { void context.close(); });
-    window.setTimeout(() => { void context.close(); }, 450);
+    window.setTimeout(() => { void context.close(); }, delayMs + 450);
     return true;
   } catch {
     return false;
@@ -73,10 +72,25 @@ function AssistantPortrait({ className = '', label, testId }: { className?: stri
       aria-hidden={label ? undefined : true}
       data-testid={testId}
     >
-      <img className="valentina-portrait__open" src={valentinaAvatar} alt="" aria-hidden="true" />
-      <img className="valentina-portrait__blink" src={valentinaAvatarBlink} alt="" aria-hidden="true" />
+      <img className="valentina-portrait__open" src={stephaniePortraitPremium} alt="" aria-hidden="true" />
     </span>
   );
+}
+
+function updateWelcomePortraitTilt(event: ReactPointerEvent<HTMLSpanElement>, reset = false) {
+  const portrait = event.currentTarget;
+  if (!reset && event.pointerType !== 'mouse') return;
+  if (reset) {
+    portrait.style.setProperty('--portrait-tilt-x', '0deg');
+    portrait.style.setProperty('--portrait-tilt-y', '0deg');
+    return;
+  }
+
+  const bounds = portrait.getBoundingClientRect();
+  const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+  const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
+  portrait.style.setProperty('--portrait-tilt-x', `${-y * 5}deg`);
+  portrait.style.setProperty('--portrait-tilt-y', `${x * 9}deg`);
 }
 
 function WelcomePortrait() {
@@ -84,8 +98,10 @@ function WelcomePortrait() {
     <span
       className="valentina-portrait portrait-large portrait-large--executive"
       role="img"
-      aria-label="Stephanie, asistente de operaciones"
+      aria-label="Stephanie, ejecutiva IA de WiseAI"
       data-testid="img-stephanie-welcome"
+      onPointerMove={updateWelcomePortraitTilt}
+      onPointerLeave={(event) => updateWelcomePortraitTilt(event, true)}
     >
       <img src={stephaniePortraitPremium} alt="" aria-hidden="true" />
     </span>
@@ -186,6 +202,8 @@ function SupportCategorySkeletons() {
 
 function Home() {
   const nextTurnId = useRef(0);
+  const conversationHistoryRef = useRef<HTMLDivElement | null>(null);
+  const pendingReplyTimers = useRef(new Map<number, number>());
   const [tab, setTab] = useState<Tab>('inicio');
   const [widgetOpen, setWidgetOpen] = useState(true);
   const [unreadMessageCount, setUnreadMessageCount] = useState(0);
@@ -195,6 +213,21 @@ function Home() {
   const [chatDraft, setChatDraft] = useState('');
   const [chatTurns, setChatTurns] = useState<ChatTurn[]>([]);
   const { data: replies, isLoading, isError, refetch } = useListLivechatReplies();
+
+  useEffect(() => () => {
+    pendingReplyTimers.current.forEach((timer) => window.clearTimeout(timer));
+    pendingReplyTimers.current.clear();
+  }, []);
+
+  useEffect(() => {
+    if (tab !== 'mensajes' || chatTurns.length === 0) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const history = conversationHistoryRef.current;
+      history?.scrollTo({ top: history.scrollHeight, behavior: 'smooth' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [chatTurns, tab]);
 
   const operationAreas = useMemo(() => {
     const counts = new Map<string, number>();
@@ -233,13 +266,18 @@ function Home() {
   const notifyNewMessage = (reply: LivechatReply | null, turnId: number) => {
     setNewMessageNotice({ id: turnId, category: reply?.category ?? 'Biblioteca operativa' });
     setUnreadMessageCount((count) => count + 1);
-    playMessageChime();
   };
 
   const addAssistantTurn = (question: string, reply: LivechatReply | null) => {
     const id = ++nextTurnId.current;
-    setChatTurns((turns) => [...turns, { id, question, reply }]);
-    notifyNewMessage(reply, id);
+    setChatTurns((turns) => [...turns, { id, question, reply, status: 'pending' }]);
+    playMessageChime(chatResponseDelayMs);
+    const timer = window.setTimeout(() => {
+      pendingReplyTimers.current.delete(id);
+      setChatTurns((turns) => turns.map((turn) => turn.id === id ? { ...turn, status: 'complete' } : turn));
+      notifyNewMessage(reply, id);
+    }, chatResponseDelayMs);
+    pendingReplyTimers.current.set(id, timer);
   };
 
   const chooseReply = (reply: LivechatReply) => {
@@ -334,7 +372,7 @@ function Home() {
 
   return (
     <main className="app-shell">
-      {widgetOpen ? <section className="livechat" aria-label="Asistente de operaciones WiseAI">
+      {widgetOpen ? <section className={`livechat ${tab === 'mensajes' ? 'livechat--messages' : ''}`} aria-label="Asistente de operaciones WiseAI">
         <header className="topbar">
           <div className="topbar-topline">
             <div className="brand-lockup">
@@ -342,8 +380,11 @@ function Home() {
               <div><div className="brand-name">WISEAI</div><span className="brand-context">Logística · Operaciones</span></div>
             </div>
             <div className="header-actions">
-              <div className="assistant-presence"><span className="online-dot" aria-hidden="true" /><span>Asistente disponible</span></div>
-              <AssistantPortrait className="avatar" label="Stephanie, ejecutiva IA de WiseAI" testId="img-assistant-portrait" />
+              <div className="team-initials" role="group" aria-label="Equipo operativo: César, Edgard y Stephanie" data-testid="team-initials">
+                <span className="team-initial team-initial--cesar" title="César" aria-hidden="true">C</span>
+                <span className="team-initial team-initial--edgard" title="Edgard" aria-hidden="true">E</span>
+                <span className="team-initial team-initial--stephanie" title="Stephanie" aria-hidden="true">S</span>
+              </div>
               <button type="button" className="widget-close" aria-label="Minimizar asistente" title="Minimizar asistente" onClick={() => setWidgetOpen(false)} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
             </div>
           </div>
@@ -432,13 +473,22 @@ function Home() {
                   <button type="button" onClick={markMessagesRead} aria-label="Marcar mensajes como leídos" data-testid="button-mark-messages-read">Leído</button>
                 </div>
               )}
-              <div className="conversation-history" data-testid="chat-transcript" aria-live="polite">
+              <div ref={conversationHistoryRef} className="conversation-history" data-testid="chat-transcript" aria-live="polite">
                 {chatTurns.length ? chatTurns.map((turn) => (
                   <div className="chat-turn" key={turn.id}>
                     <div className="question-bubble" data-testid={`text-chat-question-${turn.id}`}>{turn.question}</div>
                     <div className="assistant-response">
                       <AssistantPortrait className="assistant-response-avatar" />
-                      {turn.reply ? (
+                      {turn.status === 'pending' ? (
+                        <article className="message-bubble chat-pending" role="status" aria-label="Stephanie está consultando las guías guardadas" data-testid={`status-chat-pending-${turn.id}`}>
+                          <div className="chat-pending-heading">
+                            <span>Stephanie está revisando una guía…</span>
+                            <span className="chat-pending-dots" aria-hidden="true"><i /><i /><i /></span>
+                          </div>
+                          <span className="chat-pending-context">Buscando en la biblioteca operativa</span>
+                          <div className="chat-pending-skeleton" aria-hidden="true"><i /><i /><i /></div>
+                        </article>
+                      ) : turn.reply ? (
                         <article className="message-bubble" data-testid={`content-chat-answer-${turn.id}`}>
                           <span className="bubble-label">{turn.reply.category} · Guía guardada</span>
                           <p>{turn.reply.answer}</p>

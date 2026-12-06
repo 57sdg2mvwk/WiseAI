@@ -14,3 +14,17 @@ mtime_ms = 1796509185980
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:06aabef4-5259-4d5f-8248-a6c42ed317fb/4974f3b5-d5dd-462e-be4b-c3bf1ee67af2/0d9e9f4c-3266-4ada-8a4d-a32128c78470"
 storage_version_token = "1796509468412698"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "VsEj6l-EeMq5MslQD9ZAM"
+uri = "file://generated-artifacts/stephanie-portrait-4k-upscaled.jpg"
+type = "image"
+title = "Retrato de Stephanie en 4K"
+description = "Exportación cuadrada de 4096 × 4096; upscaled desde el retrato mejorado para conservar el peso bajo en la app."
+logical_id = "47b0d733-c7e5-496e-bfbc-74885ef471d6"
+content_hash = "sha256:fd1374aedb6c6954e9b05d7b1cfe6b987943422f072a7cb1e8ef90a3e8f7e41c"
+size = 1239732
+mtime_ms = 1796536455529
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:06aabef4-5259-4d5f-8248-a6c42ed317fb/47b0d733-c7e5-496e-bfbc-74885ef471d6/ac7fb09e-14f6-4fe3-a517-488f5d025b56"
+storage_version_token = "1796536593302187"
+content_type = "image/jpeg"

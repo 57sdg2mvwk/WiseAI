@@ -6,7 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
 import { ArrowRight, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, UserRound, X } from 'lucide-react';
-import stephaniePortraitPremium from './assets/stephanie-portrait-premium.jpg';
+import stephaniePortraitPremium from './assets/stephanie-portrait-enhanced.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
 import {
   Route,

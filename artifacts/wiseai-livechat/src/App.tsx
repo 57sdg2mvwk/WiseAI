@@ -1,11 +1,11 @@
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
-import { ArrowRight, CircleHelp, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Bell, BellRing, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, Volume2, VolumeX, X } from 'lucide-react';
 import valentinaAvatar from './assets/valentina-avatar-3d.jpg';
 import valentinaAvatarBlink from './assets/valentina-avatar-3d-blink.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
@@ -23,8 +23,68 @@ type Tab = 'inicio' | 'mensajes' | 'ayuda';
 type ChatTurn = { id: number; question: string; reply: LivechatReply | null };
 const chatFallback = 'No encuentro una guía guardada para esa consulta. Prueba con otra palabra o elige una guía operativa.';
 const chatStopWords = new Set(['como', 'donde', 'cuando', 'quiero', 'necesito', 'puedes', 'puedo', 'ayuda', 'favor', 'para', 'por', 'con', 'una', 'uno', 'unos', 'unas', 'que', 'del', 'los', 'las', 'el', 'la', 'un', 'mi', 'mis', 'me', 'se', 'es', 'en', 'y', 'o', 'a', 'de']);
+const operationOrder = ['Cotizaciones', 'Aduana', 'Embarques', 'Documentos'];
+const operationIcons = {
+  Cotizaciones: Calculator,
+  Aduana: ShieldCheck,
+  Embarques: Ship,
+  Documentos: FolderOpen,
+};
+const operationSummaries: Record<string, string> = {
+  Cotizaciones: 'Crear y compartir',
+  Aduana: 'Requisitos aduanales',
+  Embarques: 'Seguimiento',
+  Documentos: 'Buscar archivos',
+};
+const soundPreferenceKey = 'wiseai-message-sound';
+const browserNotificationPreferenceKey = 'wiseai-browser-notifications';
 
-function ValentinaPortrait({ className = '', label, testId }: { className?: string; label?: string; testId?: string }) {
+function readBooleanPreference(key: string, fallback: boolean) {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const stored = window.localStorage.getItem(key);
+    return stored === null ? fallback : stored === 'true';
+  } catch {
+    return fallback;
+  }
+}
+
+function saveBooleanPreference(key: string, value: boolean) {
+  try {
+    window.localStorage.setItem(key, String(value));
+  } catch {
+    // Private browsing may block storage; the current session preference still works.
+  }
+}
+
+function playMessageChime() {
+  if (typeof window === 'undefined' || !window.AudioContext) return false;
+  try {
+    const context = new window.AudioContext();
+    const startAt = context.currentTime + 0.02;
+    [784, 1046].forEach((frequency, index) => {
+      const noteStart = startAt + index * 0.105;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, noteStart);
+      gain.gain.setValueAtTime(0.0001, noteStart);
+      gain.gain.exponentialRampToValueAtTime(0.035, noteStart + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.17);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(noteStart);
+      oscillator.stop(noteStart + 0.18);
+    });
+    void context.resume().catch(() => { void context.close(); });
+    window.setTimeout(() => { void context.close(); }, 450);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function AssistantPortrait({ className = '', label, testId }: { className?: string; label?: string; testId?: string }) {
   return (
     <span
       className={`valentina-portrait ${className}`}
@@ -107,16 +167,59 @@ function PromptRowSkeletons() {
   );
 }
 
+function OperationAreaSkeletons() {
+  return (
+    <div className="operation-grid" role="status" aria-label="Cargando procesos logísticos" data-testid="loading-operation-areas">
+      {Array.from({ length: 4 }, (_, index) => (
+        <div className="operation-skeleton" key={index} aria-hidden="true">
+          <span className="operation-skeleton-icon" />
+          <span className="operation-skeleton-copy"><i /><i /></span>
+          <span className="operation-skeleton-arrow" />
+        </div>
+      ))}
+      <span className="sr-only">Cargando áreas de operación…</span>
+    </div>
+  );
+}
+
+function SupportCategorySkeletons() {
+  return (
+    <div className="support-category-grid" role="status" aria-label="Cargando categorías de soporte" data-testid="loading-support-categories">
+      {Array.from({ length: 4 }, (_, index) => <div className="support-category-skeleton" key={index} aria-hidden="true"><i /><b /><span /></div>)}
+      <span className="sr-only">Cargando categorías de soporte…</span>
+    </div>
+  );
+}
+
 function Home() {
+  const nextTurnId = useRef(0);
   const [tab, setTab] = useState<Tab>('inicio');
   const [widgetOpen, setWidgetOpen] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(() => typeof window !== 'undefined' && 'AudioContext' in window && readBooleanPreference(soundPreferenceKey, true));
+  const [browserNotificationsEnabled, setBrowserNotificationsEnabled] = useState(() => readBooleanPreference(browserNotificationPreferenceKey, false) && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted');
+  const [browserNotificationPermission, setBrowserNotificationPermission] = useState<NotificationPermission | 'unsupported'>(() => typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported');
+  const [notificationSettingsOpen, setNotificationSettingsOpen] = useState(false);
+  const [unreadMessageCount, setUnreadMessageCount] = useState(0);
+  const [newMessageNotice, setNewMessageNotice] = useState<{ id: number; category: string } | null>(null);
+  const [browserNotificationError, setBrowserNotificationError] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Todas');
   const [chatDraft, setChatDraft] = useState('');
   const [chatTurns, setChatTurns] = useState<ChatTurn[]>([]);
   const { data: replies, isLoading, isError, refetch } = useListLivechatReplies();
 
-  const categories = useMemo(() => ['Todas', ...Array.from(new Set((replies ?? []).map((item) => item.category))).sort((a, b) => a.localeCompare(b, 'es'))], [replies]);
+  const operationAreas = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const reply of replies ?? []) counts.set(reply.category, (counts.get(reply.category) ?? 0) + 1);
+    return Array.from(counts, ([name, count]) => ({ name, count })).sort((a, b) => {
+      const aOrder = operationOrder.indexOf(a.name);
+      const bOrder = operationOrder.indexOf(b.name);
+      if (aOrder === -1 && bOrder === -1) return a.name.localeCompare(b.name, 'es');
+      if (aOrder === -1) return 1;
+      if (bOrder === -1) return -1;
+      return aOrder - bOrder;
+    });
+  }, [replies]);
   const filteredReplies = useMemo(() => {
     const term = search.trim().toLocaleLowerCase('es');
     return (replies ?? []).filter((reply) => {
@@ -125,47 +228,145 @@ function Home() {
       return matchesCategory && matchesSearch;
     });
   }, [replies, search, category]);
-  const featuredReplies = (replies ?? []).slice(0, 3);
+  const featuredReplies = useMemo(() => {
+    const seenCategories = new Set<string>();
+    return (replies ?? []).filter((reply) => {
+      if (seenCategories.has(reply.category)) return false;
+      seenCategories.add(reply.category);
+      return true;
+    }).slice(0, 3);
+  }, [replies]);
+
+  const markMessagesRead = () => {
+    setUnreadMessageCount(0);
+    setNewMessageNotice(null);
+  };
+
+  const notifyNewMessage = (reply: LivechatReply | null, turnId: number) => {
+    setNewMessageNotice({ id: turnId, category: reply?.category ?? 'Biblioteca operativa' });
+    setUnreadMessageCount((count) => count + 1);
+    if (soundEnabled) playMessageChime();
+    if (browserNotificationsEnabled && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
+      try {
+        const notification = new Notification('Nueva respuesta de Stephanie', {
+          body: 'Tu respuesta de la biblioteca operativa está lista.',
+          icon: wiseaiLogoMark,
+          tag: `wiseai-message-${turnId}`,
+        });
+        notification.onclick = () => {
+          window.focus();
+          setWidgetOpen(true);
+          setTab('mensajes');
+          markMessagesRead();
+          notification.close();
+        };
+      } catch {
+        setBrowserNotificationPermission(Notification.permission);
+      }
+    }
+  };
+
+  const addAssistantTurn = (question: string, reply: LivechatReply | null) => {
+    const id = ++nextTurnId.current;
+    setChatTurns((turns) => [...turns, { id, question, reply }]);
+    notifyNewMessage(reply, id);
+  };
+
+  const toggleSound = () => {
+    const nextValue = !soundEnabled;
+    setSoundEnabled(nextValue);
+    saveBooleanPreference(soundPreferenceKey, nextValue);
+  };
+
+  const toggleBrowserNotifications = async () => {
+    setBrowserNotificationError('');
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      setBrowserNotificationPermission('unsupported');
+      return;
+    }
+    if (browserNotificationsEnabled) {
+      setBrowserNotificationsEnabled(false);
+      saveBooleanPreference(browserNotificationPreferenceKey, false);
+      return;
+    }
+    try {
+      const permission = await Notification.requestPermission();
+      setBrowserNotificationPermission(permission);
+      const enabled = permission === 'granted';
+      setBrowserNotificationsEnabled(enabled);
+      saveBooleanPreference(browserNotificationPreferenceKey, enabled);
+    } catch {
+      setBrowserNotificationError('No se pudo solicitar el permiso. Revisa la configuración del navegador.');
+    }
+  };
 
   const chooseReply = (reply: LivechatReply) => {
-    setChatTurns((turns) => [...turns, { id: (turns.at(-1)?.id ?? 0) + 1, question: reply.question, reply }]);
+    addAssistantTurn(reply.question, reply);
     setTab('mensajes');
+  };
+
+  const openCategory = (name: string) => {
+    setSearch('');
+    setCategory(name);
+    setTab('ayuda');
+  };
+
+  const openLibrary = () => {
+    setCategory('Todas');
+    setTab('ayuda');
   };
 
   const sendChatDraft = () => {
     const question = chatDraft.trim();
     if (!question || isLoading || isError) return;
     const reply = findSavedReply(question, replies ?? []);
-    setChatTurns((turns) => [...turns, { id: (turns.at(-1)?.id ?? 0) + 1, question, reply }]);
+    addAssistantTurn(question, reply);
     setChatDraft('');
   };
 
-  const renderLibrary = (compact = false) => (
+  const renderLibrary = () => (
     <>
       <div className="search-box">
         <Search size={17} aria-hidden="true" />
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Buscar guía por tema u operación..."
+          placeholder="Buscar por tema, proceso o guía..."
           aria-label="Buscar guías operativas"
           data-testid="input-search-replies"
         />
       </div>
-      <div className="category-bar" role="group" aria-label="Filtrar por categoría" data-testid="filter-reply-categories">
-        {categories.map((item) => (
-          <button
-            type="button"
-            key={item}
-            className={`category-chip ${category === item ? 'active' : ''}`}
-            aria-pressed={category === item}
-            onClick={() => setCategory(item)}
-            data-testid={`filter-category-${item.toLocaleLowerCase('es').replace(/[^a-z0-9]+/g, '-')}`}
-          >{item}</button>
-        ))}
-      </div>
-      <div className="library-head">
-        <h3 className="subhead">{compact ? 'Guías disponibles' : 'Biblioteca operativa'}</h3>
+      <section className="support-processes" aria-labelledby="support-process-title">
+        <div className="support-process-head">
+          <div><span className="eyebrow">Explora por proceso</span><h3 id="support-process-title">Categorías operativas</h3></div>
+          <button type="button" className={`support-view-all ${category === 'Todas' ? 'active' : ''}`} onClick={() => setCategory('Todas')} aria-pressed={category === 'Todas'} data-testid="filter-category-todas">Ver todas <ArrowRight size={13} aria-hidden="true" /></button>
+        </div>
+        {isLoading ? <SupportCategorySkeletons /> : !isError && operationAreas.length > 0 ? (
+          <div className="support-category-grid" role="group" aria-label="Filtrar guías por categoría" data-testid="filter-reply-categories">
+            {operationAreas.map(({ name, count }) => {
+              const AreaIcon = operationIcons[name as keyof typeof operationIcons] ?? FileText;
+              const slug = name.toLocaleLowerCase('es').replace(/[^a-z0-9]+/g, '-');
+              return (
+                <button
+                  type="button"
+                  className={`support-category-card ${category === name ? 'active' : ''}`}
+                  key={name}
+                  aria-pressed={category === name}
+                  onClick={() => setCategory(name)}
+                  data-testid={`filter-category-${slug}`}
+                >
+                  <span className="support-category-icon"><AreaIcon size={16} aria-hidden="true" /></span>
+                  <strong>{name}</strong>
+                  <span className="support-category-count">{count} {count === 1 ? 'guía' : 'guías'}</span>
+                  <small>{operationSummaries[name] ?? 'Guías operativas'}</small>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+      </section>
+      <div className="library-head support-library-head">
+        <div><span className="eyebrow">{category === 'Todas' ? 'Biblioteca operativa' : `Proceso · ${category}`}</span><h3 className="subhead">{category === 'Todas' ? 'Guías disponibles' : `Guías de ${category}`}</h3></div>
         <span className="reply-count" data-testid="text-reply-count">{filteredReplies.length} {filteredReplies.length === 1 ? 'respuesta' : 'respuestas'}</span>
       </div>
       {isLoading ? <ReplyCardSkeletons /> : isError ? (
@@ -200,63 +401,144 @@ function Home() {
             </div>
             <div className="assistant-intro">
               <h1>{tab === 'mensajes' ? 'Conversación operativa' : tab === 'ayuda' ? 'Soporte logístico' : 'Centro de operaciones'}</h1>
-              <p>{tab === 'mensajes' ? 'Guías guardadas para tu equipo.' : 'Asistencia práctica para tu operación.'}</p>
             </div>
           </div>
           <div className="header-actions">
             <div className="assistant-presence"><span className="online-dot" aria-hidden="true" /><span>Asistente disponible</span></div>
-            <ValentinaPortrait className="avatar" label="Valentina, asistente colombiana de operaciones" testId="img-assistant-portrait" />
-            <button type="button" className="widget-close" aria-label="Cerrar asistente" onClick={() => setWidgetOpen(false)} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
+            <button
+              type="button"
+              className={`notification-trigger ${unreadMessageCount ? 'has-unread' : ''}`}
+              aria-label={`Preferencias de notificación${unreadMessageCount ? `, ${unreadMessageCount} mensajes nuevos` : ''}`}
+              aria-expanded={notificationSettingsOpen}
+              aria-controls="notification-settings"
+              onClick={() => setNotificationSettingsOpen((open) => !open)}
+              data-testid="button-notification-settings"
+            >
+              {unreadMessageCount ? <BellRing size={15} aria-hidden="true" /> : <Bell size={15} aria-hidden="true" />}
+              {unreadMessageCount > 0 && <span className="notification-count">{unreadMessageCount > 9 ? '9+' : unreadMessageCount}</span>}
+            </button>
+            <AssistantPortrait className="avatar" label="Stephanie, ejecutiva IA de WiseAI" testId="img-assistant-portrait" />
+            <button type="button" className="widget-close" aria-label="Minimizar asistente" title="Minimizar asistente" onClick={() => { setNotificationSettingsOpen(false); setWidgetOpen(false); }} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
           </div>
+          {notificationSettingsOpen && (
+            <div className="notification-settings" id="notification-settings" role="dialog" aria-label="Preferencias de notificación" data-testid="notification-settings">
+              <div className="notification-settings-head">
+                <div><strong>Avisos de WiseAI</strong><span>Recibe una señal cuando llegue una respuesta.</span></div>
+                <button type="button" aria-label="Cerrar preferencias" onClick={() => setNotificationSettingsOpen(false)}><X size={15} aria-hidden="true" /></button>
+              </div>
+              <div className="notification-option">
+                <span className="notification-option-icon"><Volume2 size={15} aria-hidden="true" /></span>
+                <span className="notification-option-copy"><strong>Sonido de mensajes</strong><small>{typeof window !== 'undefined' && 'AudioContext' in window ? 'Tono breve, sin voz.' : 'No disponible en este navegador.'}</small></span>
+                <button type="button" className={`notification-switch ${soundEnabled ? 'on' : ''}`} role="switch" aria-checked={soundEnabled} aria-label="Sonido de nuevos mensajes" onClick={toggleSound} disabled={typeof window === 'undefined' || !('AudioContext' in window)} data-testid="switch-message-sound"><span /></button>
+              </div>
+              <div className="notification-option">
+                <span className="notification-option-icon"><Bell size={15} aria-hidden="true" /></span>
+                <span className="notification-option-copy"><strong>Avisos del navegador</strong><small>
+                  {browserNotificationError || (browserNotificationPermission === 'unsupported' ? 'No disponible en este navegador.' :
+                    browserNotificationPermission === 'denied' ? 'Permiso bloqueado en el navegador.' :
+                      browserNotificationsEnabled ? 'Avisos del sistema activados.' :
+                        browserNotificationPermission === 'granted' ? 'Permiso concedido; puedes activarlos.' : 'Solicita permiso al activarlos.')}
+                </small></span>
+                <button
+                  type="button"
+                  className={`notification-switch ${browserNotificationsEnabled ? 'on' : ''}`}
+                  role="switch"
+                  aria-checked={browserNotificationsEnabled}
+                  aria-label="Avisos del navegador"
+                  onClick={() => void toggleBrowserNotifications()}
+                  disabled={browserNotificationPermission === 'unsupported' || browserNotificationPermission === 'denied'}
+                  data-testid="switch-browser-notifications"
+                ><span /></button>
+              </div>
+              <p className="notification-settings-note"><VolumeX size={12} aria-hidden="true" /> Puedes desactivar el sonido cuando quieras.</p>
+            </div>
+          )}
         </header>
 
         <section className="main-area" aria-live="polite">
           {tab === 'inicio' && (
             <>
               <div className="section-heading">
-                <div><span className="eyebrow">Asistencia logística</span><h2>¿Qué necesitas resolver?</h2><p>Guías operativas guardadas, listas para tu equipo.</p></div>
+                <div><span className="eyebrow">Asistencia para tu operación</span><h2>¿Qué necesitas resolver?</h2><p>Encuentra orientación por proceso logístico.</p></div>
               </div>
               <div className="home-grid">
                 <article className="welcome-card" data-testid="card-assistant-welcome">
                   <div className="welcome-copy">
-                    <span className="eyebrow">Asistente WiseAI</span>
-                    <h2>Valentina te orienta.</h2>
-                    <p>Apoyo para cotizaciones, aduanas, embarques y documentos.</p>
+                    <span className="eyebrow">Asistente de operaciones</span>
+                    <h2>Stephanie te orienta.</h2>
+                    <p>Guías prácticas para cotizaciones, aduana, embarques y documentos.</p>
                   </div>
-                  <ValentinaPortrait className="portrait-large" />
+                  <AssistantPortrait className="portrait-large" />
                 </article>
-                <article className="surface quick-card">
-                  <div className="quick-title"><h3>Accesos operativos</h3><span className="quiet-label">Guías destacadas</span></div>
-                  {isLoading ? <PromptRowSkeletons /> : isError ? (
-                    <div className="error-box" role="alert" data-testid="error-featured-replies"><span>No se pudieron cargar las preguntas.</span><button type="button" className="retry-button" onClick={() => void refetch()} data-testid="button-retry-featured">Reintentar</button></div>
-                  ) : featuredReplies.length ? (
+              </div>
+              <section className="operation-section" aria-labelledby="operation-section-title">
+                <div className="operation-section-head">
+                  <div><span className="eyebrow">Por proceso</span><h3 id="operation-section-title">¿Dónde necesitas apoyo?</h3></div>
+                  <span className="reply-count">{replies?.length ?? 0} guías</span>
+                </div>
+                {isLoading ? <OperationAreaSkeletons /> : isError ? (
+                  <div className="error-box operation-error" role="alert" data-testid="error-operation-areas">
+                    <span>No pudimos cargar las guías de operación.</span>
+                    <button type="button" className="retry-button" onClick={() => void refetch()} data-testid="button-retry-operation-areas">Reintentar</button>
+                  </div>
+                ) : operationAreas.length ? (
+                  <div className="operation-grid" data-testid="list-operation-areas">
+                    {operationAreas.map(({ name, count }) => {
+                      const AreaIcon = operationIcons[name as keyof typeof operationIcons] ?? FileText;
+                      const slug = name.toLocaleLowerCase('es').replace(/[^a-z0-9]+/g, '-');
+                      return (
+                        <button type="button" className="operation-card" key={name} onClick={() => openCategory(name)} aria-label={`${name}: ${operationSummaries[name] ?? 'guías disponibles'}, ${count} ${count === 1 ? 'guía guardada' : 'guías guardadas'}`} data-testid={`button-operation-${slug}`}>
+                          <span className="operation-icon"><AreaIcon size={15} aria-hidden="true" /></span>
+                          <span className="operation-copy"><strong>{name}</strong><small>{operationSummaries[name] ?? 'Guías disponibles'}</small></span>
+                          <span className="operation-count" aria-hidden="true">{count}</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <EmptyState title="Aún no hay guías operativas" detail="Las áreas disponibles aparecerán cuando tu equipo guarde sus respuestas." />
+                )}
+              </section>
+              {!isError && (
+                <article className="surface quick-card quick-card--home">
+                  <div className="quick-title">
+                    <div><h3>Empieza con una guía</h3><span className="quiet-label">Respuestas preparadas por tu equipo</span></div>
+                    <button type="button" className="home-library-link" onClick={openLibrary} data-testid="button-open-guide-library">Ver biblioteca <ArrowRight size={13} aria-hidden="true" /></button>
+                  </div>
+                  {isLoading ? <PromptRowSkeletons /> : featuredReplies.length ? (
                     <div className="prompt-list" data-testid="list-featured-replies">
-                      {featuredReplies.map((reply) => <button type="button" className="prompt-row" key={reply.id} onClick={() => chooseReply(reply)} data-testid={`button-featured-reply-${reply.id}`}><span className="prompt-copy"><small>{reply.category}</small>{reply.question}</span><ArrowRight size={15} className="prompt-arrow" aria-hidden="true" /></button>)}
+                      {featuredReplies.slice(0, 2).map((reply) => <button type="button" className="prompt-row" key={reply.id} onClick={() => chooseReply(reply)} data-testid={`button-featured-reply-${reply.id}`}><span className="prompt-copy"><small>{reply.category}</small>{reply.question}</span><ArrowRight size={15} className="prompt-arrow" aria-hidden="true" /></button>)}
                     </div>
                   ) : <EmptyState title="Tu biblioteca está lista" detail="Las guías guardadas aparecerán aquí." />}
                 </article>
-              </div>
-              <div className="library-head" style={{ marginTop: 25 }}><h3 className="subhead">Explora guías operativas</h3><span className="reply-count">Busca por tema o proceso</span></div>
-              {renderLibrary(true)}
+              )}
             </>
           )}
 
           {tab === 'mensajes' && (
             <div className="message-layout" data-testid="panel-messages">
               <div className="section-heading">
-                <div><span className="eyebrow">Mensajes con Valentina</span><h2>¿Qué necesitas resolver?</h2><p>Respuestas operativas guardadas por tu equipo.</p></div>
+                <div><span className="eyebrow">Mensajes con Stephanie</span><h2>¿Qué necesitas resolver?</h2><p>Respuestas operativas guardadas por tu equipo.</p></div>
               </div>
               <div className="conversation-meta">
-                <ValentinaPortrait className="meta-portrait" />
-                <div><strong>Valentina · WiseAI</strong><span>Biblioteca operativa · Respuestas en texto</span></div>
-                <span className="conversation-status"><i /> DISPONIBLE</span>
+                <AssistantPortrait className="meta-portrait" />
+                <div><strong>Stephanie · Ejecutiva IA</strong><span>Biblioteca operativa · Respuestas en texto</span></div>
+                <span className="conversation-status"><i /> IA DISPONIBLE</span>
               </div>
+              {newMessageNotice && (
+                <div className="message-notice" role="status" aria-live="polite" data-testid="message-notification">
+                  <span className="message-notice-icon"><BellRing size={15} aria-hidden="true" /></span>
+                  <span className="message-notice-copy"><strong>Nueva respuesta de Stephanie</strong><small>{newMessageNotice.category} · {unreadMessageCount > 1 ? `${unreadMessageCount} mensajes sin leer` : 'Ahora'}</small></span>
+                  <button type="button" onClick={markMessagesRead} aria-label="Marcar mensajes como leídos" data-testid="button-mark-messages-read">Leído</button>
+                </div>
+              )}
               <div className="conversation-history" data-testid="chat-transcript" aria-live="polite">
                 {chatTurns.length ? chatTurns.map((turn) => (
                   <div className="chat-turn" key={turn.id}>
                     <div className="question-bubble" data-testid={`text-chat-question-${turn.id}`}>{turn.question}</div>
                     <div className="assistant-response">
-                      <ValentinaPortrait className="assistant-response-avatar" />
+                      <AssistantPortrait className="assistant-response-avatar" />
                       {turn.reply ? (
                         <article className="message-bubble" data-testid={`content-chat-answer-${turn.id}`}>
                           <span className="bubble-label">{turn.reply.category} · Guía guardada</span>
@@ -272,8 +554,8 @@ function Home() {
                   </div>
                 )) : (
                   <div className="chat-welcome" data-testid="chat-welcome">
-                    <ValentinaPortrait className="chat-welcome-avatar" />
-                    <h3>Hola, soy Valentina.</h3>
+                    <AssistantPortrait className="chat-welcome-avatar" />
+                    <h3>Hola, soy Stephanie.</h3>
                     <p>Consulta las guías operativas que tu equipo ya tiene preparadas.</p>
                     {isLoading ? <PromptRowSkeletons /> : isError ? (
                       <div className="error-box" role="alert"><span>No se pudieron cargar las guías.</span><button type="button" className="retry-button" onClick={() => void refetch()} data-testid="button-retry-chat-guides">Reintentar</button></div>
@@ -295,9 +577,9 @@ function Home() {
 
           {tab === 'ayuda' && (
             <div className="help-panel" data-testid="panel-help">
-              <div className="section-heading"><div><span className="eyebrow">Soporte de operaciones</span><h2>Guías para tu operación</h2><p>Procedimientos reutilizables para procesos frecuentes.</p></div></div>
+              <div className="section-heading support-heading"><div><span className="eyebrow">Soporte de operaciones</span><h2>Encuentra una guía</h2><p>Orientación guardada para cada proceso logístico.</p></div></div>
               {renderLibrary()}
-              <div className="help-note" data-testid="notice-help-content"><strong>Información preparada por el equipo.</strong> Cada respuesta proviene de una guía guardada; las consultas que no coinciden muestran un aviso sin generar contenido nuevo con IA.</div>
+              <div className="help-note" data-testid="notice-help-content"><ShieldCheck size={16} aria-hidden="true" /><p><strong>Información preparada por tu equipo.</strong><span>Las respuestas vienen de guías guardadas; si una consulta no coincide, Stephanie lo indicará sin generar información nueva.</span></p></div>
               <p className="accessibility-note"><ShieldCheck size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />Puedes navegar los filtros y preguntas con el teclado. Los estados de carga y error se anuncian a lectores de pantalla.</p>
             </div>
           )}
@@ -310,10 +592,10 @@ function Home() {
         </nav>
       </section> : (
         <div className="launcher-wrap">
-          <button type="button" className="launcher-button" aria-label="Abrir asistente WiseAI" onClick={() => setWidgetOpen(true)} data-testid="button-open-widget">
+          <button type="button" className={`launcher-button ${unreadMessageCount ? 'has-unread' : ''}`} aria-label={`Abrir asistente WiseAI${unreadMessageCount ? `, ${unreadMessageCount} mensajes nuevos` : ''}`} onClick={() => { if (unreadMessageCount) setTab('mensajes'); setWidgetOpen(true); }} data-testid="button-open-widget">
             <img className="launcher-logo" src={wiseaiLogoMark} alt="" aria-hidden="true" />
           </button>
-          <span className="launcher-status" aria-hidden="true" />
+          {unreadMessageCount > 0 ? <span className="launcher-unread-badge" aria-hidden="true">{unreadMessageCount > 9 ? '9+' : unreadMessageCount}</span> : <span className="launcher-status" aria-hidden="true" />}
         </div>
       )}
     </main>

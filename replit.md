@@ -1,6 +1,6 @@
 # WiseAI Operaciones
 
-Widget de ayuda logística con respuestas reutilizables en texto; la interfaz actual no reproduce voz.
+Widget de ayuda logística con respuestas reutilizables en texto y avisos breves de nuevos mensajes; no reproduce voz.
 
 ## Run & Operate
 
@@ -29,14 +29,16 @@ Widget de ayuda logística con respuestas reutilizables en texto; la interfaz ac
 ## Architecture decisions
 
 - El chat responde en texto desde las guías guardadas, sin generar una respuesta nueva con IA por mensaje.
-- La interfaz actual es solo texto. Si se añaden audios, serán clips predefinidos asociados a guías específicas; no se sintetizarán durante cada consulta.
-- Valentina usa un retrato renderizado con microanimación CSS de parpadeo; no es un modelo 3D riggeado con captura facial.
+- Las notificaciones pueden emitir un tono breve y opcional; no convierten las respuestas del chat en voz. Si se añaden audios de respuesta, serán clips predefinidos asociados a guías específicas.
+- Stephanie usa un retrato renderizado con microanimación CSS de parpadeo; no es un modelo 3D riggeado con captura facial.
 
 ## Product
 
 El widget se presenta como el asistente WiseAI de operaciones logísticas, no como un LiveChat genérico.
 
 El widget ofrece Inicio, Mensajes y Soporte, permite buscar respuestas por categoría y consultar guías predefinidas de cotizaciones, aduanas, embarques y documentos.
+
+Stephanie es la ejecutiva IA de WiseAI. César y Edgard están disponibles de lunes a viernes, de 09:00 a 18:00 en la zona horaria `America/Mexico_City`.
 
 La conversación de Mensajes usa coincidencia local con respuestas guardadas; las consultas sin guía reciben un aviso explícito.
 

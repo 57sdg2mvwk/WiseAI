@@ -463,14 +463,7 @@ function Home() {
 
           {tab === 'mensajes' && (
             <div className="message-layout" data-testid="panel-messages">
-              <div className="section-heading">
-                <div><span className="eyebrow">Mensajes con Stephanie</span><h2>¿Qué necesitas resolver?</h2><p>Respuestas operativas guardadas por tu equipo.</p></div>
-              </div>
-              <div className="conversation-meta">
-                <AssistantPortrait className="meta-portrait" />
-                <div><strong>Stephanie · Ejecutiva IA</strong><span>Biblioteca operativa · Respuestas en texto</span></div>
-                <span className="conversation-status"><i /> IA DISPONIBLE</span>
-              </div>
+              <div className="section-heading"><h2>¿Qué necesitas resolver?</h2></div>
               <div ref={conversationHistoryRef} className="conversation-history" data-testid="chat-transcript" aria-live="polite">
                 {chatTurns.length ? chatTurns.map((turn) => (
                   <div className="chat-turn" key={turn.id}>

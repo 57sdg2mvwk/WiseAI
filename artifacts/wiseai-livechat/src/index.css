@@ -193,14 +193,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .reply-question { display:block; padding-right:16px; font:700 11px/1.35 'Manrope',sans-serif; }
 .reply-card svg { position:absolute; right:14px; top:50%; color:#87978d; transform:translateY(-50%); }
 .message-layout { height:100%; min-height:0; max-width:100%; margin:0 auto; display:flex; flex-direction:column; }
-.conversation-meta { display:flex; align-items:center; gap:8px; padding:9px 2px; border-bottom:1px solid #e3ebe5; }
-.meta-portrait { width:32px; height:32px; border:1px solid #c7b99a; border-radius:50%; box-shadow:0 2px 7px rgba(29,39,33,.14); }
-.meta-portrait .valentina-portrait__blink { animation-delay:1.2s; }
-.conversation-meta div { min-width:0; display:grid; gap:2px; }
-.conversation-meta strong { color:#264337; font:700 9px 'Manrope',sans-serif; }
-.conversation-meta div span { color:#7b8980; font-size:8px; }
-.conversation-status { display:flex; align-items:center; gap:5px; margin-left:auto; color:#668171; font-size:7px; font-weight:700; letter-spacing:.08em; }
-.conversation-status i { width:6px; height:6px; border-radius:50%; background:#52a675; }
 .conversation-history { display:flex; min-height:0; flex:1; flex-direction:column; gap:10px; overflow-y:auto; overscroll-behavior:contain; padding:11px 0; scrollbar-width:thin; scrollbar-color:#c4cec7 transparent; scroll-behavior:smooth; }
 .chat-turn { display:grid; gap:8px; animation:chat-turn-in .22s ease-out both; }
 .assistant-response { display:flex; align-items:flex-start; gap:8px; }
@@ -208,7 +200,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .assistant-response-avatar .valentina-portrait__blink { animation-delay:3.1s; }
 .chat-welcome { display:grid; justify-items:center; gap:8px; padding:8px 0 3px; text-align:center; }
 .chat-welcome-avatar { width:40px; height:40px; overflow:hidden; border:1px solid #c7b99a; border-radius:50%; background:#292d29; box-shadow:0 3px 10px rgba(25,34,29,.16); }
-.meta-portrait::after, .assistant-response-avatar::after, .chat-welcome-avatar::after { border-color:rgba(201,185,154,.56); background:linear-gradient(145deg,rgba(255,255,255,.05),transparent 44%,rgba(12,25,18,.13)); }
+.assistant-response-avatar::after, .chat-welcome-avatar::after { border-color:rgba(201,185,154,.56); background:linear-gradient(145deg,rgba(255,255,255,.05),transparent 44%,rgba(12,25,18,.13)); }
 .chat-welcome-avatar .valentina-portrait__blink { animation-delay:2.1s; }
 .chat-welcome h3 { margin:2px 0 0; color:#234334; font:800 13px 'Manrope',sans-serif; }
 .chat-welcome p { max-width:250px; margin:0 0 2px; color:#738078; font-size:9px; line-height:1.45; }
@@ -289,8 +281,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .livechat--messages .topbar { min-height:154px; padding-top:13px; padding-bottom:12px; }
 .livechat--messages .assistant-intro { margin-top:14px; }
 .livechat--messages .main-area { overflow:hidden; padding:10px 16px 8px; background:linear-gradient(180deg,#fbfcfa 0%,#f6f5ef 100%); }
-.livechat--messages .section-heading { margin-bottom:6px; }
-.livechat--messages .conversation-meta { padding:7px 1px; border-top:1px solid #e3ebe5; border-bottom:1px solid #e3ebe5; }
+.livechat--messages .section-heading { margin-bottom:4px; }
+.livechat--messages .section-heading h2 { margin:0; font-size:16px; }
 .livechat--messages .conversation-history { gap:10px; padding:6px 0 5px; scrollbar-color:#c4cec7 transparent; }
 .livechat--messages .assistant-response { gap:9px; }
 .livechat--messages .question-bubble { max-width:87%; padding:10px 12px; font-size:11px; line-height:1.55; }

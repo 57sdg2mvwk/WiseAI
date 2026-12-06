@@ -3,16 +3,14 @@
 .professional-light .topbar { min-height:154px; padding-top:13px; padding-bottom:12px; }
 .professional-light .assistant-intro { margin-top:14px; }
 .professional-light .main-area { overflow:hidden; padding:10px 15px 8px; background:linear-gradient(180deg,#fbfcfa 0%,#f6f5ef 100%); }
-.professional-light .section-heading { margin-bottom:6px; }
-.professional-light .conversation-meta { padding:7px 1px; border-top:1px solid #e3ebe5; border-bottom:1px solid #e3ebe5; }
+.professional-light .section-heading { margin-bottom:4px; }
+.professional-light .section-heading h2 { margin:0; font-size:16px; }
 .professional-light .conversation-history { gap:10px; padding:6px 0 5px; }
-.professional-light .meta-portrait,
 .professional-light .assistant-response-avatar { border-color:#c7b99a; box-shadow:0 2px 7px rgba(29,39,33,.14); }
 .professional-light .chat-welcome { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:center; justify-items:stretch; gap:4px 8px; padding:4px 0; text-align:left; }
 .professional-light .chat-welcome-avatar { width:36px; height:36px; border:1px solid #c7b99a; border-radius:50%; background:#292d29; box-shadow:0 3px 10px rgba(25,34,29,.16); }
 .professional-light .chat-welcome h3 { grid-column:2; align-self:end; margin:0; }
 .professional-light .chat-welcome p { grid-column:2; align-self:start; max-width:none; margin:0; }
-.professional-light .meta-portrait::after,
 .professional-light .assistant-response-avatar::after,
 .professional-light .chat-welcome-avatar::after { border-color:rgba(201,185,154,.56); background:linear-gradient(145deg,rgba(255,255,255,.05),transparent 44%,rgba(12,25,18,.13)); }
 .professional-light .chat-welcome h3 { margin:2px 0 0; color:#234334; font:800 13px 'Manrope',sans-serif; }

@@ -44,7 +44,7 @@ La conversación de Mensajes usa coincidencia local con respuestas guardadas; la
 
 ## User preferences
 
-- La interfaz del widget debe priorizar tonos oscuros y alto contraste; evitar que el verde domine el diseño.
+- Mantener el encabezado oscuro y de alto contraste, pero usar superficies claras y cálidas en Mensajes; no oscurecer toda la conversación. El verde debe ser un acento, no dominar la interfaz.
 - El encabezado debe mostrar las iniciales C, E y S; no debe mostrar una foto de Stephanie arriba.
 
 _Populate as you build — explicit user instructions worth remembering across sessions._

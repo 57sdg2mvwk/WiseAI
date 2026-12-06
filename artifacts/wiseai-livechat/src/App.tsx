@@ -143,11 +143,12 @@ function ReplyCardSkeletons() {
   );
 }
 
-function PromptRowSkeletons() {
+function PromptRowSkeletons({ count = 2 }: { count?: number }) {
   return (
     <div className="prompt-skeleton-list" role="status" aria-label="Cargando accesos operativos" data-testid="loading-featured-replies">
-      {Array.from({ length: 2 }, (_, index) => (
+      {Array.from({ length: count }, (_, index) => (
         <div className="prompt-skeleton" key={index} aria-hidden="true">
+          <span className="skeleton-line skeleton-category" />
           <span className="skeleton-line skeleton-title" />
           <span className="skeleton-line skeleton-description" />
           <span className="skeleton-arrow" />
@@ -496,7 +497,7 @@ function Home() {
                         <p>Consulta las guías operativas que tu equipo ya tiene preparadas.</p>
                       </div>
                     </div>
-                    {isLoading ? <PromptRowSkeletons /> : isError ? (
+                    {isLoading ? <PromptRowSkeletons count={Math.min(featuredReplies.length || 3, 3)} /> : isError ? (
                       <div className="error-box" role="alert"><span>No se pudieron cargar las guías.</span><button type="button" className="retry-button" onClick={() => void refetch()} data-testid="button-retry-chat-guides">Reintentar</button></div>
                     ) : (
                       <div className="chat-suggestions" aria-label="Guías sugeridas">

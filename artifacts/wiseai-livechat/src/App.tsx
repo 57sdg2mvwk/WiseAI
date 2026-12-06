@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
-import { ArrowRight, BellRing, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, X } from 'lucide-react';
+import { ArrowRight, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, X } from 'lucide-react';
 import stephaniePortraitPremium from './assets/stephanie-portrait-premium.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
 import {
@@ -207,12 +207,13 @@ function Home() {
   const [tab, setTab] = useState<Tab>('inicio');
   const [widgetOpen, setWidgetOpen] = useState(true);
   const [unreadMessageCount, setUnreadMessageCount] = useState(0);
-  const [newMessageNotice, setNewMessageNotice] = useState<{ id: number; category: string } | null>(null);
+  const messagesVisibleRef = useRef(false);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Todas');
   const [chatDraft, setChatDraft] = useState('');
   const [chatTurns, setChatTurns] = useState<ChatTurn[]>([]);
   const { data: replies, isLoading, isError, refetch } = useListLivechatReplies();
+  messagesVisibleRef.current = widgetOpen && tab === 'mensajes';
 
   useEffect(() => () => {
     pendingReplyTimers.current.forEach((timer) => window.clearTimeout(timer));
@@ -260,11 +261,15 @@ function Home() {
 
   const markMessagesRead = () => {
     setUnreadMessageCount(0);
-    setNewMessageNotice(null);
   };
 
-  const notifyNewMessage = (reply: LivechatReply | null, turnId: number) => {
-    setNewMessageNotice({ id: turnId, category: reply?.category ?? 'Biblioteca operativa' });
+  const openMessages = () => {
+    markMessagesRead();
+    setTab('mensajes');
+  };
+
+  const notifyNewMessage = () => {
+    if (messagesVisibleRef.current) return;
     setUnreadMessageCount((count) => count + 1);
   };
 
@@ -275,14 +280,14 @@ function Home() {
     const timer = window.setTimeout(() => {
       pendingReplyTimers.current.delete(id);
       setChatTurns((turns) => turns.map((turn) => turn.id === id ? { ...turn, status: 'complete' } : turn));
-      notifyNewMessage(reply, id);
+      notifyNewMessage();
     }, chatResponseDelayMs);
     pendingReplyTimers.current.set(id, timer);
   };
 
   const chooseReply = (reply: LivechatReply) => {
     addAssistantTurn(reply.question, reply);
-    setTab('mensajes');
+    openMessages();
   };
 
   const openCategory = (name: string) => {
@@ -466,13 +471,6 @@ function Home() {
                 <div><strong>Stephanie · Ejecutiva IA</strong><span>Biblioteca operativa · Respuestas en texto</span></div>
                 <span className="conversation-status"><i /> IA DISPONIBLE</span>
               </div>
-              {newMessageNotice && (
-                <div className="message-notice" role="status" aria-live="polite" data-testid="message-notification">
-                  <span className="message-notice-icon"><BellRing size={15} aria-hidden="true" /></span>
-                  <span className="message-notice-copy"><strong>Nueva respuesta de Stephanie</strong><small>{newMessageNotice.category} · {unreadMessageCount > 1 ? `${unreadMessageCount} mensajes sin leer` : 'Ahora'}</small></span>
-                  <button type="button" onClick={markMessagesRead} aria-label="Marcar mensajes como leídos" data-testid="button-mark-messages-read">Leído</button>
-                </div>
-              )}
               <div ref={conversationHistoryRef} className="conversation-history" data-testid="chat-transcript" aria-live="polite">
                 {chatTurns.length ? chatTurns.map((turn) => (
                   <div className="chat-turn" key={turn.id}>
@@ -536,12 +534,12 @@ function Home() {
 
         <nav className="bottom-nav" aria-label="Secciones del asistente WiseAI">
           <button type="button" className={`nav-button ${tab === 'inicio' ? 'active' : ''}`} onClick={() => setTab('inicio')} aria-current={tab === 'inicio' ? 'page' : undefined} data-testid="button-tab-inicio"><HomeIcon aria-hidden="true" /><span>INICIO</span></button>
-          <button type="button" className={`nav-button ${tab === 'mensajes' ? 'active' : ''}`} onClick={() => setTab('mensajes')} aria-current={tab === 'mensajes' ? 'page' : undefined} data-testid="button-tab-mensajes"><MessageSquare aria-hidden="true" /><span>MENSAJES</span></button>
+          <button type="button" className={`nav-button ${tab === 'mensajes' ? 'active' : ''}`} onClick={openMessages} aria-current={tab === 'mensajes' ? 'page' : undefined} data-testid="button-tab-mensajes"><MessageSquare aria-hidden="true" /><span>MENSAJES</span></button>
           <button type="button" className={`nav-button ${tab === 'ayuda' ? 'active' : ''}`} onClick={() => setTab('ayuda')} aria-current={tab === 'ayuda' ? 'page' : undefined} data-testid="button-tab-ayuda"><CircleHelp aria-hidden="true" /><span>SOPORTE</span></button>
         </nav>
       </section> : (
         <div className="launcher-wrap">
-          <button type="button" className={`launcher-button ${unreadMessageCount ? 'has-unread' : ''}`} aria-label={`Abrir asistente WiseAI${unreadMessageCount ? `, ${unreadMessageCount} mensajes nuevos` : ''}`} onClick={() => { if (unreadMessageCount) setTab('mensajes'); setWidgetOpen(true); }} data-testid="button-open-widget">
+          <button type="button" className={`launcher-button ${unreadMessageCount ? 'has-unread' : ''}`} aria-label={`Abrir asistente WiseAI${unreadMessageCount ? `, ${unreadMessageCount} mensajes nuevos` : ''}`} onClick={() => { if (unreadMessageCount) openMessages(); setWidgetOpen(true); }} data-testid="button-open-widget">
             <img className="launcher-logo" src={wiseaiLogoMark} alt="" aria-hidden="true" />
           </button>
           {unreadMessageCount > 0 ? <span className="launcher-unread-badge" aria-hidden="true">{unreadMessageCount > 9 ? '9+' : unreadMessageCount}</span> : <span className="launcher-status" aria-hidden="true" />}

@@ -29,7 +29,7 @@ Widget de ayuda logística con respuestas reutilizables en texto y avisos breves
 ## Architecture decisions
 
 - El chat responde en texto desde las guías guardadas, sin generar una respuesta nueva con IA por mensaje.
-- Las notificaciones pueden emitir un tono breve y opcional; no convierten las respuestas del chat en voz. Si se añaden audios de respuesta, serán clips predefinidos asociados a guías específicas.
+- Las respuestas nuevas emiten un tono breve y no verbal; el chat no convierte sus respuestas en voz. Si se añaden audios de respuesta, serán clips predefinidos asociados a guías específicas.
 - Stephanie usa un retrato renderizado con microanimación CSS de parpadeo; no es un modelo 3D riggeado con captura facial.
 
 ## Product

@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
-import { ArrowRight, Bell, BellRing, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowRight, Bell, BellRing, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, X } from 'lucide-react';
 import valentinaAvatar from './assets/valentina-avatar-3d.jpg';
 import valentinaAvatarBlink from './assets/valentina-avatar-3d-blink.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
@@ -36,27 +36,6 @@ const operationSummaries: Record<string, string> = {
   Embarques: 'Seguimiento',
   Documentos: 'Buscar archivos',
 };
-const soundPreferenceKey = 'wiseai-message-sound';
-const browserNotificationPreferenceKey = 'wiseai-browser-notifications';
-
-function readBooleanPreference(key: string, fallback: boolean) {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const stored = window.localStorage.getItem(key);
-    return stored === null ? fallback : stored === 'true';
-  } catch {
-    return fallback;
-  }
-}
-
-function saveBooleanPreference(key: string, value: boolean) {
-  try {
-    window.localStorage.setItem(key, String(value));
-  } catch {
-    // Private browsing may block storage; the current session preference still works.
-  }
-}
-
 function playMessageChime() {
   if (typeof window === 'undefined' || !window.AudioContext) return false;
   try {
@@ -195,13 +174,8 @@ function Home() {
   const nextTurnId = useRef(0);
   const [tab, setTab] = useState<Tab>('inicio');
   const [widgetOpen, setWidgetOpen] = useState(true);
-  const [soundEnabled, setSoundEnabled] = useState(() => typeof window !== 'undefined' && 'AudioContext' in window && readBooleanPreference(soundPreferenceKey, true));
-  const [browserNotificationsEnabled, setBrowserNotificationsEnabled] = useState(() => readBooleanPreference(browserNotificationPreferenceKey, false) && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted');
-  const [browserNotificationPermission, setBrowserNotificationPermission] = useState<NotificationPermission | 'unsupported'>(() => typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported');
-  const [notificationSettingsOpen, setNotificationSettingsOpen] = useState(false);
   const [unreadMessageCount, setUnreadMessageCount] = useState(0);
   const [newMessageNotice, setNewMessageNotice] = useState<{ id: number; category: string } | null>(null);
-  const [browserNotificationError, setBrowserNotificationError] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Todas');
   const [chatDraft, setChatDraft] = useState('');
@@ -245,59 +219,13 @@ function Home() {
   const notifyNewMessage = (reply: LivechatReply | null, turnId: number) => {
     setNewMessageNotice({ id: turnId, category: reply?.category ?? 'Biblioteca operativa' });
     setUnreadMessageCount((count) => count + 1);
-    if (soundEnabled) playMessageChime();
-    if (browserNotificationsEnabled && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-      try {
-        const notification = new Notification('Nueva respuesta de Stephanie', {
-          body: 'Tu respuesta de la biblioteca operativa está lista.',
-          icon: wiseaiLogoMark,
-          tag: `wiseai-message-${turnId}`,
-        });
-        notification.onclick = () => {
-          window.focus();
-          setWidgetOpen(true);
-          setTab('mensajes');
-          markMessagesRead();
-          notification.close();
-        };
-      } catch {
-        setBrowserNotificationPermission(Notification.permission);
-      }
-    }
+    playMessageChime();
   };
 
   const addAssistantTurn = (question: string, reply: LivechatReply | null) => {
     const id = ++nextTurnId.current;
     setChatTurns((turns) => [...turns, { id, question, reply }]);
     notifyNewMessage(reply, id);
-  };
-
-  const toggleSound = () => {
-    const nextValue = !soundEnabled;
-    setSoundEnabled(nextValue);
-    saveBooleanPreference(soundPreferenceKey, nextValue);
-  };
-
-  const toggleBrowserNotifications = async () => {
-    setBrowserNotificationError('');
-    if (typeof window === 'undefined' || !('Notification' in window)) {
-      setBrowserNotificationPermission('unsupported');
-      return;
-    }
-    if (browserNotificationsEnabled) {
-      setBrowserNotificationsEnabled(false);
-      saveBooleanPreference(browserNotificationPreferenceKey, false);
-      return;
-    }
-    try {
-      const permission = await Notification.requestPermission();
-      setBrowserNotificationPermission(permission);
-      const enabled = permission === 'granted';
-      setBrowserNotificationsEnabled(enabled);
-      saveBooleanPreference(browserNotificationPreferenceKey, enabled);
-    } catch {
-      setBrowserNotificationError('No se pudo solicitar el permiso. Revisa la configuración del navegador.');
-    }
   };
 
   const chooseReply = (reply: LivechatReply) => {
@@ -408,51 +336,16 @@ function Home() {
             <button
               type="button"
               className={`notification-trigger ${unreadMessageCount ? 'has-unread' : ''}`}
-              aria-label={`Preferencias de notificación${unreadMessageCount ? `, ${unreadMessageCount} mensajes nuevos` : ''}`}
-              aria-expanded={notificationSettingsOpen}
-              aria-controls="notification-settings"
-              onClick={() => setNotificationSettingsOpen((open) => !open)}
-              data-testid="button-notification-settings"
+              aria-label={`Abrir mensajes${unreadMessageCount ? `, ${unreadMessageCount} nuevos` : ''}`}
+              onClick={() => { setTab('mensajes'); markMessagesRead(); }}
+              data-testid="button-message-notifications"
             >
               {unreadMessageCount ? <BellRing size={15} aria-hidden="true" /> : <Bell size={15} aria-hidden="true" />}
               {unreadMessageCount > 0 && <span className="notification-count">{unreadMessageCount > 9 ? '9+' : unreadMessageCount}</span>}
             </button>
             <AssistantPortrait className="avatar" label="Stephanie, ejecutiva IA de WiseAI" testId="img-assistant-portrait" />
-            <button type="button" className="widget-close" aria-label="Minimizar asistente" title="Minimizar asistente" onClick={() => { setNotificationSettingsOpen(false); setWidgetOpen(false); }} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
+            <button type="button" className="widget-close" aria-label="Minimizar asistente" title="Minimizar asistente" onClick={() => setWidgetOpen(false)} data-testid="button-close-widget"><X size={18} aria-hidden="true" /></button>
           </div>
-          {notificationSettingsOpen && (
-            <div className="notification-settings" id="notification-settings" role="dialog" aria-label="Preferencias de notificación" data-testid="notification-settings">
-              <div className="notification-settings-head">
-                <div><strong>Avisos de WiseAI</strong><span>Recibe una señal cuando llegue una respuesta.</span></div>
-                <button type="button" aria-label="Cerrar preferencias" onClick={() => setNotificationSettingsOpen(false)}><X size={15} aria-hidden="true" /></button>
-              </div>
-              <div className="notification-option">
-                <span className="notification-option-icon"><Volume2 size={15} aria-hidden="true" /></span>
-                <span className="notification-option-copy"><strong>Sonido de mensajes</strong><small>{typeof window !== 'undefined' && 'AudioContext' in window ? 'Tono breve, sin voz.' : 'No disponible en este navegador.'}</small></span>
-                <button type="button" className={`notification-switch ${soundEnabled ? 'on' : ''}`} role="switch" aria-checked={soundEnabled} aria-label="Sonido de nuevos mensajes" onClick={toggleSound} disabled={typeof window === 'undefined' || !('AudioContext' in window)} data-testid="switch-message-sound"><span /></button>
-              </div>
-              <div className="notification-option">
-                <span className="notification-option-icon"><Bell size={15} aria-hidden="true" /></span>
-                <span className="notification-option-copy"><strong>Avisos del navegador</strong><small>
-                  {browserNotificationError || (browserNotificationPermission === 'unsupported' ? 'No disponible en este navegador.' :
-                    browserNotificationPermission === 'denied' ? 'Permiso bloqueado en el navegador.' :
-                      browserNotificationsEnabled ? 'Avisos del sistema activados.' :
-                        browserNotificationPermission === 'granted' ? 'Permiso concedido; puedes activarlos.' : 'Solicita permiso al activarlos.')}
-                </small></span>
-                <button
-                  type="button"
-                  className={`notification-switch ${browserNotificationsEnabled ? 'on' : ''}`}
-                  role="switch"
-                  aria-checked={browserNotificationsEnabled}
-                  aria-label="Avisos del navegador"
-                  onClick={() => void toggleBrowserNotifications()}
-                  disabled={browserNotificationPermission === 'unsupported' || browserNotificationPermission === 'denied'}
-                  data-testid="switch-browser-notifications"
-                ><span /></button>
-              </div>
-              <p className="notification-settings-note"><VolumeX size={12} aria-hidden="true" /> Puedes desactivar el sonido cuando quieras.</p>
-            </div>
-          )}
         </header>
 
         <section className="main-area" aria-live="polite">

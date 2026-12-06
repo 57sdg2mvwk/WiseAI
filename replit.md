@@ -44,7 +44,7 @@ La conversación de Mensajes usa coincidencia local con respuestas guardadas; la
 
 ## User preferences
 
-- Mantener el encabezado oscuro y de alto contraste, pero usar superficies claras y cálidas en Mensajes; no oscurecer toda la conversación. El verde debe ser un acento, no dominar la interfaz.
+- Mantener una interfaz monocromática en Inicio, Mensajes y Soporte: cabeceras oscuras, superficies blancas, textos negros y grises, y controles neutrales; evitar acentos verdes o beige.
 - El encabezado debe mostrar las iniciales C, E y S; no debe mostrar una foto de Stephanie arriba.
 - Mantener el widget móvil flotante y compacto; no ampliarlo a pantalla completa sin indicación.
 - Mantener a Stephanie rubia, profesional y con retrato nítido; evitar filtros o transformaciones que difuminen su rostro.

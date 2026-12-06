@@ -1,5 +1,6 @@
 .professional-light { background:radial-gradient(ellipse at 50% 0%,rgba(186,204,188,.24),transparent 48%),#f3f1eb; }
 .professional-light .livechat { border-color:#d7e3da; background:#fbfcfa; }
+.professional-light .brand-mark { width:24px; height:24px; }
 .professional-light .topbar { min-height:154px; padding-top:13px; padding-bottom:12px; }
 .professional-light .assistant-intro { margin-top:14px; }
 .professional-light .main-area { overflow:hidden; padding:10px 15px 8px; background:linear-gradient(180deg,#fbfcfa 0%,#f6f5ef 100%); }

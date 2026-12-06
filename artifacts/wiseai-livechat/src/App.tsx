@@ -519,8 +519,6 @@ function Home() {
             <div className="help-panel" data-testid="panel-help">
               <div className="section-heading support-heading"><div><span className="eyebrow">Soporte de operaciones</span><h2>Encuentra una guía</h2><p>Orientación guardada para cada proceso logístico.</p></div></div>
               {renderLibrary()}
-              <div className="help-note" data-testid="notice-help-content"><ShieldCheck size={16} aria-hidden="true" /><p><strong>Información preparada por tu equipo.</strong><span>Las respuestas vienen de guías guardadas; si una consulta no coincide, Stephanie lo indicará sin generar información nueva.</span></p></div>
-              <p className="accessibility-note"><ShieldCheck size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />Puedes navegar los filtros y preguntas con el teclado. Los estados de carga y error se anuncian a lectores de pantalla.</p>
             </div>
           )}
         </section>

@@ -15,8 +15,8 @@ export const modules: ModuleMap = {
   "./components/mockups/wiseai-message-flow/ProfessionalLight.tsx": () => import("../components/mockups/wiseai-message-flow/ProfessionalLight.tsx"),
   "./components/mockups/wiseai-stephanie/Current.tsx": () => import("../components/mockups/wiseai-stephanie/Current.tsx"),
   "./components/mockups/wiseai-stephanie/ExecutivePortrait.tsx": () => import("../components/mockups/wiseai-stephanie/ExecutivePortrait.tsx"),
-  "./components/mockups/wiseai-stephanie-depth/Current.tsx": () => import("../components/mockups/wiseai-stephanie-depth/Current.tsx"),
-  "./components/mockups/wiseai-stephanie-depth/Portrait3D.tsx": () => import("../components/mockups/wiseai-stephanie-depth/Portrait3D.tsx"),
   "./components/mockups/wiseai-support/SupportCurrent.tsx": () => import("../components/mockups/wiseai-support/SupportCurrent.tsx"),
-  "./components/mockups/wiseai-support/SupportOperations.tsx": () => import("../components/mockups/wiseai-support/SupportOperations.tsx")
+  "./components/mockups/wiseai-support/SupportOperations.tsx": () => import("../components/mockups/wiseai-support/SupportOperations.tsx"),
+  "./components/mockups/wiseai-stephanie-depth/Current.tsx": () => import("../components/mockups/wiseai-stephanie-depth/Current.tsx"),
+  "./components/mockups/wiseai-stephanie-depth/Portrait3D.tsx": () => import("../components/mockups/wiseai-stephanie-depth/Portrait3D.tsx")
 };

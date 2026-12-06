@@ -64,7 +64,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .team-initial--stephanie { color:#29251f; background:#c8b899; }
 .valentina-portrait { position:relative; display:block; flex:none; overflow:hidden; isolation:isolate; }
 .valentina-portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
-.valentina-portrait__open { animation:valentina-breathe 6s ease-in-out infinite; transform-origin:50% 72%; }
+.valentina-portrait__open { animation:none; transform:none; }
 .valentina-portrait__blink { opacity:0; animation:valentina-blink 7.5s linear infinite; }
 .valentina-portrait::after { content:""; position:absolute; inset:0; border:1px solid rgba(255,255,255,.2); border-radius:inherit; background:linear-gradient(145deg,rgba(255,255,255,.15),transparent 44%,rgba(12,37,27,.1)); pointer-events:none; }
 .widget-close { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.15); border-radius:50%; color:#d1d8d4; background:rgba(255,255,255,.06); }
@@ -83,24 +83,24 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(49, 137, 101
 .section-heading p { margin:5px 0 0; color:#718078; font-size:10px; line-height:1.45; }
 .surface { background:#fff; border:1px solid #e1e9e3; border-radius:14px; box-shadow:0 5px 18px rgba(20,57,42,.045); }
 .home-grid { display:grid; grid-template-columns:1fr; gap:9px; }
-.welcome-card { min-height:132px; position:relative; overflow:hidden; padding:13px; background:linear-gradient(125deg,#edf6ef,#e3f0e7); border:1px solid #d5e5d9; border-radius:14px; display:flex; align-items:center; perspective:800px; }
+.welcome-card { min-height:132px; position:relative; overflow:hidden; padding:13px; background:linear-gradient(125deg,#edf6ef,#e3f0e7); border:1px solid #d5e5d9; border-radius:14px; display:flex; align-items:center; }
 .welcome-copy { position:relative; z-index:3; flex:0 0 calc(100% - 100px); width:calc(100% - 100px); min-width:0; max-width:calc(100% - 100px); }
 .welcome-copy .eyebrow { color:#47765e; }
 .welcome-copy h2 { margin:7px 0 6px; color:#173c30; font:800 19px/1.08 'Manrope',sans-serif; letter-spacing:-.045em; }
 .welcome-copy p { margin:0; max-width:190px; color:#61766a; font-size:10px; line-height:1.45; }
-.portrait-large { position:absolute; z-index:1; width:100px; height:136px; right:0; bottom:-8px; border-radius:62px 62px 11px 11px; mask-image:linear-gradient(180deg,#000 72%,transparent 100%); transform:rotateY(-7deg); filter:drop-shadow(-8px 4px 10px rgba(37,77,55,.16)); animation:portrait-drift 6s ease-in-out infinite; }
+.portrait-large { position:absolute; z-index:1; width:100px; height:136px; right:0; bottom:-8px; border-radius:62px 62px 11px 11px; }
 .portrait-large img { object-position:center 24%; }
-.welcome-card--executive { min-height:148px; border:1px solid rgba(213,202,177,.23); background:radial-gradient(ellipse 135px 150px at 88% 54%,rgba(193,164,121,.13),transparent 73%),linear-gradient(135deg,#131716,#202624 72%,#282e2b); box-shadow:0 13px 30px rgba(22,27,25,.18); perspective:1000px; transform-style:preserve-3d; cursor:pointer; text-align:left; transition:transform .18s,border-color .18s,box-shadow .18s; }
-.welcome-card--executive:hover { transform:translateY(-2px); border-color:rgba(213,202,177,.42); box-shadow:0 17px 34px rgba(22,27,25,.23); }
+.welcome-card--executive { min-height:148px; border:1px solid rgba(213,202,177,.23); background:radial-gradient(ellipse 135px 150px at 88% 54%,rgba(193,164,121,.13),transparent 73%),linear-gradient(135deg,#131716,#202624 72%,#282e2b); box-shadow:0 13px 30px rgba(22,27,25,.18); cursor:pointer; text-align:left; transition:border-color .18s,box-shadow .18s; }
+.welcome-card--executive:hover { border-color:rgba(213,202,177,.42); box-shadow:0 17px 34px rgba(22,27,25,.23); }
 .welcome-card--executive::before { content:""; position:absolute; z-index:0; right:70px; bottom:-80px; width:165px; height:205px; border:1px solid rgba(218,203,178,.08); border-radius:50%; box-shadow:0 0 0 17px rgba(218,203,178,.025); pointer-events:none; }
-.welcome-card--executive::after { content:""; position:absolute; z-index:0; right:-10px; bottom:-48px; width:154px; height:196px; border-radius:50%; background:radial-gradient(ellipse,rgba(205,177,137,.2),rgba(196,161,114,.07) 45%,transparent 72%); filter:blur(9px); pointer-events:none; }
-.welcome-card--executive .welcome-copy { flex-basis:calc(100% - 108px); width:calc(100% - 108px); max-width:calc(100% - 108px); transform:translateZ(12px); }
+.welcome-card--executive::after { content:""; position:absolute; z-index:0; right:-10px; bottom:-48px; width:154px; height:196px; border-radius:50%; background:radial-gradient(ellipse,rgba(205,177,137,.2),rgba(196,161,114,.07) 45%,transparent 72%); pointer-events:none; }
+.welcome-card--executive .welcome-copy { flex-basis:calc(100% - 108px); width:calc(100% - 108px); max-width:calc(100% - 108px); }
 .welcome-card--executive .welcome-copy .eyebrow { color:#c8b899; }
 .welcome-card--executive .welcome-copy h2 { max-width:175px; color:#f5f3ec; font-size:19px; }
 .welcome-card--executive .welcome-copy p { max-width:170px; color:#c1c8c2; font-size:9px; line-height:1.48; }
-.portrait-large--executive { --portrait-tilt-x:0deg; --portrait-tilt-y:0deg; width:120px; height:154px; right:-2px; bottom:-9px; border-radius:70px 70px 11px 11px; mask-image:linear-gradient(180deg,#000 84%,transparent 100%); transform:perspective(760px) rotateX(var(--portrait-tilt-x)) rotateY(calc(-7deg + var(--portrait-tilt-y))) translateZ(22px); transform-origin:50% 74%; transform-style:preserve-3d; filter:drop-shadow(-12px 8px 17px rgba(0,0,0,.38)); will-change:transform; transition:transform .24s cubic-bezier(.2,.7,.25,1),filter .35s ease; animation:portrait-executive-float 5.6s ease-in-out infinite; }
-.portrait-large--executive img { object-position:center 23%; transform:translateZ(12px) scale(1.045); transform-origin:50% 78%; animation:portrait-executive-breathe 6.2s ease-in-out infinite; }
-.portrait-large--executive::after { border-color:rgba(239,225,203,.34); background:linear-gradient(112deg,rgba(255,255,255,.04) 22%,rgba(255,255,255,.16) 44%,transparent 59%),linear-gradient(140deg,rgba(255,255,255,.08),transparent 38%,rgba(7,9,9,.16)); background-size:220% 100%,100% 100%; background-position:110% 0,0 0; animation:portrait-executive-sheen 8.5s ease-in-out infinite; }
+.portrait-large--executive { width:120px; height:154px; right:-2px; bottom:-9px; border-radius:70px 70px 11px 11px; }
+.portrait-large--executive img { object-position:center 23%; }
+.portrait-large--executive::after { border-color:rgba(255,255,255,.16); background:none; }
 .operation-section { margin-top:12px; }
 .operation-section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin:0 1px 7px; }
 .operation-section-head > div { min-width:0; }
@@ -435,6 +435,7 @@ body {
     radial-gradient(ellipse 175px 160px at 89% 56%,rgba(190,163,122,.15),transparent 73%),
     linear-gradient(135deg,#141917,#202724 72%,#292f2b);
   box-shadow:0 12px 28px rgba(22,27,25,.16);
+  transform-style:flat;
 }
 .welcome-card--executive .welcome-copy { flex-basis:calc(100% - 106px); width:calc(100% - 106px); max-width:calc(100% - 106px); }
 .welcome-card--executive .welcome-copy .eyebrow { font-size:7px; letter-spacing:.08em; white-space:nowrap; }
@@ -458,9 +459,11 @@ body {
   bottom:-7px;
   transform:none;
   transform-style:flat;
-  filter:drop-shadow(-8px 5px 10px rgba(0,0,0,.22));
+  filter:none;
+  mask-image:none;
   animation:none;
   will-change:auto;
+  transition:none;
 }
 .portrait-large--executive img {
   object-position:center 23%;
@@ -468,11 +471,12 @@ body {
   animation:none;
 }
 .portrait-large--executive::after {
-  border-color:rgba(239,225,203,.25);
-  background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 42%,rgba(7,9,9,.13));
+  border-color:rgba(255,255,255,.16);
+  background:none;
   animation:none;
 }
-.welcome-card--executive:hover .portrait-large--executive { transform:translateY(-2px); }
+.welcome-card--executive:hover { transform:none; }
+.welcome-card--executive:hover .portrait-large--executive { transform:none; }
 .welcome-card--executive:focus-visible { outline:3px solid rgba(123,167,132,.62); outline-offset:3px; }
 .operation-section { margin-top:9px; }
 .operation-section-head { margin-bottom:5px; }

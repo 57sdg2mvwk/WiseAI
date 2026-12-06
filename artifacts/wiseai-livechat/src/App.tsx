@@ -1,4 +1,4 @@
-import { type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -77,22 +77,6 @@ function AssistantPortrait({ className = '', label, testId }: { className?: stri
   );
 }
 
-function updateWelcomePortraitTilt(event: ReactPointerEvent<HTMLSpanElement>, reset = false) {
-  const portrait = event.currentTarget;
-  if (!reset && event.pointerType !== 'mouse') return;
-  if (reset) {
-    portrait.style.setProperty('--portrait-tilt-x', '0deg');
-    portrait.style.setProperty('--portrait-tilt-y', '0deg');
-    return;
-  }
-
-  const bounds = portrait.getBoundingClientRect();
-  const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-  const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
-  portrait.style.setProperty('--portrait-tilt-x', `${-y * 5}deg`);
-  portrait.style.setProperty('--portrait-tilt-y', `${x * 9}deg`);
-}
-
 function WelcomePortrait() {
   return (
     <span
@@ -100,8 +84,6 @@ function WelcomePortrait() {
       role="img"
       aria-label="Stephanie, ejecutiva IA de WiseAI"
       data-testid="img-stephanie-welcome"
-      onPointerMove={updateWelcomePortraitTilt}
-      onPointerLeave={(event) => updateWelcomePortraitTilt(event, true)}
     >
       <img src={stephaniePortraitPremium} alt="" aria-hidden="true" />
     </span>

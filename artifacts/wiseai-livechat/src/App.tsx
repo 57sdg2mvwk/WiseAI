@@ -203,6 +203,7 @@ function SupportCategorySkeletons() {
 function Home() {
   const nextTurnId = useRef(0);
   const conversationHistoryRef = useRef<HTMLDivElement | null>(null);
+  const chatComposerInputRef = useRef<HTMLInputElement | null>(null);
   const pendingReplyTimers = useRef(new Map<number, number>());
   const [tab, setTab] = useState<Tab>('inicio');
   const [widgetOpen, setWidgetOpen] = useState(true);
@@ -266,6 +267,12 @@ function Home() {
   const openMessages = () => {
     markMessagesRead();
     setTab('mensajes');
+  };
+
+  const startChatFromWelcome = () => {
+    setChatDraft('');
+    openMessages();
+    window.requestAnimationFrame(() => chatComposerInputRef.current?.focus());
   };
 
   const notifyNewMessage = () => {
@@ -407,14 +414,14 @@ function Home() {
                 <div><span className="eyebrow">Asistencia para tu operación</span><h2>¿Qué necesitas resolver?</h2><p>Encuentra orientación por proceso logístico.</p></div>
               </div>
               <div className="home-grid">
-                <article className="welcome-card welcome-card--executive" data-testid="card-assistant-welcome">
+                <button type="button" className="welcome-card welcome-card--executive" onClick={startChatFromWelcome} aria-label="Abrir Mensajes para iniciar un chat con Stephanie" data-testid="card-assistant-welcome">
                   <div className="welcome-copy">
                     <span className="eyebrow">Asistente de operaciones</span>
                     <h2>Stephanie te orienta.</h2>
                     <p>Guías prácticas para cotizaciones, aduana, embarques y documentos.</p>
                   </div>
                   <WelcomePortrait />
-                </article>
+                </button>
               </div>
               <section className="operation-section" aria-labelledby="operation-section-title">
                 <div className="operation-section-head">
@@ -508,7 +515,7 @@ function Home() {
                 )}
               </div>
               <form className="chat-composer" onSubmit={(event) => { event.preventDefault(); sendChatDraft(); }} data-testid="form-chat-composer">
-                <input value={chatDraft} onChange={(event) => setChatDraft(event.target.value)} placeholder={isLoading ? 'Cargando guías operativas…' : 'Escribe tu consulta logística…'} aria-label="Escribe tu consulta logística" disabled={isLoading || isError} data-testid="input-chat-question" />
+                <input ref={chatComposerInputRef} value={chatDraft} onChange={(event) => setChatDraft(event.target.value)} placeholder={isLoading ? 'Cargando guías operativas…' : 'Escribe tu consulta logística…'} aria-label="Escribe tu consulta logística" disabled={isLoading || isError} data-testid="input-chat-question" />
                 <button type="submit" aria-label="Enviar consulta" disabled={!chatDraft.trim() || isLoading || isError} data-testid="button-send-chat-question"><Send size={16} aria-hidden="true" /></button>
                 <span className="chat-composer-note">Respuestas de la biblioteca WiseAI</span>
               </form>

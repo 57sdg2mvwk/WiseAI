@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { useListLivechatReplies, type LivechatReply } from '@workspace/api-client-react';
-import { ArrowRight, Calculator, CircleHelp, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, UserRound, X } from 'lucide-react';
+import { ArrowRight, Calculator, CircleHelp, Clock3, FileText, FolderOpen, Home as HomeIcon, MessageSquare, Search, Send, ShieldCheck, Ship, UserRound, X } from 'lucide-react';
 import stephaniePortraitPremium from './assets/stephanie-portrait-enhanced.jpg';
 import wiseaiLogoMark from './assets/wiseai-logo-mark.png';
 import {
@@ -36,6 +36,39 @@ const operationSummaries: Record<string, string> = {
   Embarques: 'Seguimiento',
   Documentos: 'Buscar archivos',
 };
+const supportScheduleFormatter = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Mexico_City',
+  weekday: 'short',
+  hour: '2-digit',
+  hourCycle: 'h23',
+});
+const supportClockFormatter = new Intl.DateTimeFormat('es-MX', {
+  timeZone: 'America/Mexico_City',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+const supportWeekdayNumbers = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 } as const;
+const supportWeekdayNames = { 1: 'lunes', 2: 'martes', 3: 'miércoles', 4: 'jueves', 5: 'viernes' } as const;
+
+function getSupportScheduleSnapshot(now: Date) {
+  const parts = supportScheduleFormatter.formatToParts(now);
+  const weekdayPart = parts.find((part) => part.type === 'weekday')?.value as keyof typeof supportWeekdayNumbers | undefined;
+  const hourPart = Number(parts.find((part) => part.type === 'hour')?.value ?? '0');
+  const weekday = weekdayPart ? supportWeekdayNumbers[weekdayPart] : 0;
+  const isOpen = weekday >= 1 && weekday <= 5 && hourPart >= 9 && hourPart < 18;
+  const nextOpening = weekday === 0 || weekday === 6
+    ? 'lunes a las 9:00 a. m.'
+    : hourPart < 9
+      ? 'hoy a las 9:00 a. m.'
+      : `${supportWeekdayNames[(weekday === 5 ? 1 : weekday + 1) as keyof typeof supportWeekdayNames]} a las 9:00 a. m.`;
+
+  return {
+    isOpen,
+    localTime: supportClockFormatter.format(now),
+    nextOpening,
+  };
+}
 function playMessageChime(delayMs = 0) {
   if (typeof window === 'undefined' || !window.AudioContext) return false;
   try {
@@ -156,6 +189,42 @@ function PromptRowSkeletons({ count = 2 }: { count?: number }) {
       ))}
       <span className="sr-only">Cargando accesos operativos…</span>
     </div>
+  );
+}
+
+function SupportHoursCard() {
+  const [now, setNow] = useState(() => new Date());
+  const schedule = getSupportScheduleSnapshot(now);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(new Date()), 15_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return (
+    <aside className="support-hours-card" aria-label="Horario del equipo de soporte" data-testid="support-team-hours">
+      <div className="support-hours-top">
+        <span className="support-hours-icon" aria-hidden="true"><Clock3 size={15} /></span>
+        <div className="support-hours-team">
+          <span>Equipo de soporte</span>
+          <strong>César y Edgard</strong>
+        </div>
+        <span className={`support-hours-status ${schedule.isOpen ? 'is-open' : 'is-closed'}`}>
+          <i aria-hidden="true" />{schedule.isOpen ? 'En horario' : 'Fuera de horario'}
+        </span>
+      </div>
+      <div className="support-hours-details">
+        <div className="support-hours-window">
+          <span>Atención · Lun–Vie</span>
+          <strong>9:00 a. m. – 6:00 p. m.</strong>
+        </div>
+        <div className="support-hours-clock">
+          <span>Hora CDMX</span>
+          <time dateTime={now.toISOString()}>{schedule.localTime}</time>
+        </div>
+      </div>
+      {!schedule.isOpen && <p className="support-hours-next">Próxima apertura: {schedule.nextOpening}</p>}
+    </aside>
   );
 }
 
@@ -522,6 +591,7 @@ function Home() {
           {tab === 'ayuda' && (
             <div className="help-panel" data-testid="panel-help">
               <div className="section-heading support-heading"><div><span className="eyebrow">Soporte de operaciones</span><h2>Encuentra una guía</h2><p>Orientación guardada para cada proceso logístico.</p></div></div>
+              <SupportHoursCard />
               {renderLibrary()}
             </div>
           )}

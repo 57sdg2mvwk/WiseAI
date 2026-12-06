@@ -975,6 +975,112 @@ body {
 .livechat:not(.livechat--messages) .retry-button { background:#171717; }
 .livechat:not(.livechat--messages) .retry-button:hover { background:#373735; }
 
+/* Horario real del equipo de soporte */
+.support-hours-card {
+  display:grid;
+  gap:10px;
+  margin:0 0 12px;
+  padding:11px;
+  border:1px solid #dededc;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.035);
+}
+.support-hours-top {
+  min-width:0;
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+}
+.support-hours-icon {
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border:1px solid #e1e1df;
+  border-radius:9px;
+  color:#292928;
+  background:#f4f4f2;
+}
+.support-hours-team { min-width:0; display:grid; gap:3px; }
+.support-hours-team > span,
+.support-hours-window > span,
+.support-hours-clock > span {
+  color:#70706d;
+  font-size:7px;
+  font-weight:700;
+  letter-spacing:.1em;
+  line-height:1.3;
+  text-transform:uppercase;
+}
+.support-hours-team strong {
+  overflow:hidden;
+  color:#20201f;
+  font:700 10px/1.25 'Manrope',sans-serif;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.support-hours-status {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 7px;
+  border:1px solid #e2e2e0;
+  border-radius:999px;
+  color:#333;
+  background:#f5f5f3;
+  font-size:7px;
+  font-weight:700;
+  letter-spacing:.04em;
+  line-height:1;
+  white-space:nowrap;
+}
+.support-hours-status i {
+  width:6px;
+  height:6px;
+  flex:none;
+  border-radius:50%;
+  background:#282827;
+}
+.support-hours-status.is-open i { animation:support-status-pulse 1.8s ease-in-out infinite; }
+.support-hours-status.is-closed i { background:#92928f; }
+.support-hours-details {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:8px;
+  padding-top:8px;
+  border-top:1px solid #ededeb;
+}
+.support-hours-window,
+.support-hours-clock { min-width:0; display:grid; gap:4px; }
+.support-hours-window strong,
+.support-hours-clock time {
+  color:#242423;
+  font-size:8px;
+  font-weight:700;
+  line-height:1.35;
+  white-space:nowrap;
+}
+.support-hours-clock {
+  justify-items:end;
+  padding-left:8px;
+  border-left:1px solid #e7e7e5;
+}
+.support-hours-next {
+  margin:0;
+  padding-top:7px;
+  border-top:1px solid #ededeb;
+  color:#626260;
+  font-size:8px;
+  line-height:1.45;
+}
+@keyframes support-status-pulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(30,30,30,.16); }
+  50% { box-shadow:0 0 0 3px rgba(30,30,30,0); }
+}
+
 /* Jerarquía y microinteracciones para Mensajes */
 .livechat--messages .section-heading {
   margin-bottom:7px;

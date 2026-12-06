@@ -49,7 +49,7 @@ const supportClockFormatter = new Intl.DateTimeFormat('es-MX', {
   hour12: true,
 });
 const supportWeekdayNumbers = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 } as const;
-const supportWeekdayNames = { 1: 'lunes', 2: 'martes', 3: 'miércoles', 4: 'jueves', 5: 'viernes' } as const;
+const supportWeekdayNames = { 1: 'lunes', 2: 'martes', 3: 'miercoles', 4: 'jueves', 5: 'viernes' } as const;
 
 function getSupportScheduleSnapshot(now: Date) {
   const parts = supportScheduleFormatter.formatToParts(now);
@@ -207,7 +207,7 @@ function SupportHoursCard() {
         <span className="support-hours-icon" aria-hidden="true"><Clock3 size={15} /></span>
         <div className="support-hours-team">
           <span>Equipo de soporte</span>
-          <strong>César y Edgard</strong>
+          <strong>WiseAI Operaciones</strong>
         </div>
         <span className={`support-hours-status ${schedule.isOpen ? 'is-open' : 'is-closed'}`}>
           <i aria-hidden="true" />{schedule.isOpen ? 'En horario' : 'Fuera de horario'}
@@ -215,7 +215,7 @@ function SupportHoursCard() {
       </div>
       <div className="support-hours-details">
         <div className="support-hours-window">
-          <span>Atención · Lun–Vie</span>
+          <span>Atencion · Lun–Vie</span>
           <strong>9:00 a. m. – 6:00 p. m.</strong>
         </div>
         <div className="support-hours-clock">
@@ -223,7 +223,7 @@ function SupportHoursCard() {
           <time dateTime={now.toISOString()}>{schedule.localTime}</time>
         </div>
       </div>
-      {!schedule.isOpen && <p className="support-hours-next">Próxima apertura: {schedule.nextOpening}</p>}
+      {!schedule.isOpen && <p className="support-hours-next">Proxima apertura: {schedule.nextOpening}</p>}
     </aside>
   );
 }
